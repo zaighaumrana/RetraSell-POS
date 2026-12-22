@@ -1,4 +1,16 @@
-# Controlled backend upgrades — support-v8
+# Controlled backend upgrades — historical support-v8 procedure
+
+> **Current release notice — 22 December 2026:** support-v11 is the approved fresh
+> release (43 migrations, seven functions, 13 requirements; SHA-256
+> `caa5a5d5af74fd97fee263330582fe5eefc5a5a35f4b66252cf736eb018b1e5c`). Support-v10
+> is no longer approved for new installations. This document's fixed support-v8
+> fingerprints, v6/v7 source assumptions, migration deltas and example commands
+> are preserved as historical evidence, not as a current v11 upgrade recipe. For an
+> actual existing Shop, start from Platform → Controlled Backend Upgrade → Customer
+> CLI and use the exact target-specific assessment and commands generated for that
+> Shop. Never substitute the v11 fresh-install count for an existing Shop's
+> source-to-target delta. Customer BYO preflight must run from RetraSell-POS
+> `main` or its explicitly approved immutable source commit.
 
 28 October 2026: the primary operator experience is now Platform → existing BYO
 client → Controlled Backend Upgrade → Customer CLI instructions. Its ten inline
