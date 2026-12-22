@@ -10,7 +10,7 @@ const help='--linked --project-ref --file --output-format --use-api --env-file';
 test('customer integrity needs no Platform input; one correct and one stale paired preflight',()=>{
  const result=customerReleasePreflight(root,manifest.sha256);assert.equal(result.release.migrations.length,43);assert.equal(result.release.functions.length,7);assert.equal(result.release.sha256,'caa5a5d5af74fd97fee263330582fe5eefc5a5a35f4b66252cf736eb018b1e5c');
  assert.equal(pairedReleasePreflight(root,platform).sha256,manifest.sha256);
- assert.throws(()=>customerReleasePreflight(root,'0'.repeat(64)),/wrong or unapproved Shop checkout/);
+ assert.throws(()=>customerReleasePreflight(root,'0'.repeat(64)),/wrong or unapproved RetraSell-POS checkout/);
  const temp=mkdtempSync(join(tmpdir(),'retrasell-stale-pair-'));
  try{
   const releases=join(temp,'supabase/releases');mkdirSync(releases,{recursive:true});
