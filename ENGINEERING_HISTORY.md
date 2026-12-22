@@ -2141,3 +2141,9 @@ The shared release runbook was compared byte-for-byte across both PR branches an
 - Explicitly documented the support-v11 runtime protocol and role identifiers as intentional compatibility exceptions, not current product branding. A future rename requires tracing and updating Platform and POS readers/writers, migrations, policies, functions, UI, tests, release manifests/catalogs, approval records, fingerprints, CI pins, and setup instructions together.
 - Prohibited manual edits to approved artifacts or fingerprint changes made solely to cosmetically remove predecessor names. A successor must be regenerated, independently verified, and promoted through the shared backend release runbook.
 - This is an instruction/documentation clarification only. No runtime code, database migration, approved release artifact, secret, hosted project, or production `main` branch was changed.
+
+
+## 2026-12-23 — BYO pairing filename alignment
+
+- Corrected the retained manual BYO reference in `docs/BYO_SETUP.md` to use the current Platform-generated `retrasell-shop-pairing.env` filename in its input description, validation command, apply command, and cleanup check. The current guided setup already used that filename; the old `orbito-shop-pairing.env` spelling was a stale cross-repository reference.
+- This does not change the pairing file's contents, secrets, metadata keys, CLI behavior, or the historical status of the manual procedure. No runtime code, release artifact, migration, hosted project, or production `main` branch was changed.
