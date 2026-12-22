@@ -103,10 +103,13 @@ the classification, corrections, remaining limits and merge order in the PR hand
 - Keep grant plaintext transient; remove the URL fragment before Shop initialization.
 - Do not store grants in logs, analytics, query strings, browser storage or application tables.
 - The support role is a shared Platform/POS backend contract. Rename it only through one coordinated release that updates role data, policies, function checks, UI, tests, and migrations in both repositories.
-- Use RetraSell naming for client bindings, onboarding wire keys, runtime protocols, Support handoff contracts, and role identifiers. Update Platform and POS together when changing a shared contract.
+- Apply RetraSell naming to all newly introduced package identifiers, client bindings, onboarding wire keys, roles, protocols, Support handoff contracts, storage keys, secrets, scheduler names, repository paths, and operator instructions.
+- Preserve already-approved, fingerprinted release contracts and their identifiers exactly as shipped, even where they contain predecessor product names. This includes support-v11 runtime protocol and role identifiers; their presence is a documented compatibility exception, not current product branding.
+- Rename or retire an inherited identifier only through a coordinated successor release. Trace every Platform and POS reader/writer, migration, policy, function, UI, test, release manifest/catalog, approval record, fingerprint, CI pin, and setup instruction; update both repositories together and retain the prior immutable artifact and historical evidence.
+- Do not manually rewrite an approved artifact or change a fingerprint to make naming appear consistent. Regenerate and independently verify a successor package, then promote it through the shared backend release runbook.
 - Platform Vault secret names and scheduler job identifiers must use RetraSell naming. Coordinate their definitions, readers, writers, tests, and setup instructions across both repositories.
 - Browser-storage keys and migration fallbacks should use RetraSell naming. Remove inherited keys when no RetraSell user data or migration requirement depends on them.
-- Review migration filenames, identity sentinels, release IDs, and fingerprints against the RetraSell development database and release chain. Historical artifacts remain historical evidence; new RetraSell packages must not carry inherited product names.
+- Review migration filenames, identity sentinels, release IDs, and fingerprints against the RetraSell development database and release chain. Historical artifacts remain historical evidence; approved fingerprinted predecessor contracts are preserved under the coordinated-successor rule above.
 - Active/Suspended managed targets support handoff; BYO support handoff is not enabled.
 - Archived/destroyed/decommissioned targets deny handoff.
 - Use the current verified handoff/session authorization flow; do not add a second support-authentication path.
