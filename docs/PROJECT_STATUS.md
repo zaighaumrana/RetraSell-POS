@@ -1,3 +1,5 @@
+ > **Historical status snapshot.** This document records the earlier OrbitoShop client baseline and its owner-confirmed status at the time of writing. It is retained as project history, not as current RetraSell Shop instructions or a statement that the `development` branch is the current production baseline. Current repository identity and release instructions are maintained in the RetraSell-POS README and release documentation.
+
 # OrbitoShop integrated client status
 
 > Repository status update — 2026-10-04: The development baseline and future-Platform wording below describe the earlier Phase 4 checkpoint. Onboarding/legal work was later integrated into developmentv2; current overhaul/support work is committed and pushed. Local HEAD and the live GitHub `feature/platform-overhaul-v1` head match at `68885d4`. Current integration target is `developmentv2`. Preserve the original validation/deployment evidence below as a point-in-time record; Git does not prove hosted deployment. See [engineering history](../ENGINEERING_HISTORY.md) for the owner-reported hosted checkpoint and pending smoke gate.
