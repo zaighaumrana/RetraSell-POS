@@ -92,7 +92,7 @@ the classification, corrections, remaining limits and merge order in the PR hand
 - Platform must not collect customer service-role keys, DB passwords or customer PATs.
 - Preserve authenticated UUID/operator identity as Platform master authorization.
 - `admin_username` is an alias; `VITE_PLATFORM_AUTH_EMAIL` grants no role.
-- Historical `platformadmin@retailos.internal` is not a required replacement Auth account.
+- Historical `the inherited placeholder administrator email` is not a required replacement Auth account.
 - Do not weaken Platform or Shop CAPTCHA to fix an integration issue.
 - Fail closed when authorization, identity, pairing or required audit cannot be verified.
 - Use existing trusted server boundaries; browser role/identity inputs are not authority.
@@ -102,11 +102,11 @@ the classification, corrections, remaining limits and merge order in the PR hand
 - Preserve single-use consumption, lifecycle rechecks and client/project/binding/source checks.
 - Keep grant plaintext transient; remove the URL fragment before Shop initialization.
 - Do not store grants in logs, analytics, query strings, browser storage or application tables.
-- Canonical Shop role remains `Orbito Support`; do not rename it for branding.
-- Preserve cross-repository compatibility identifiers even though they retain legacy branding: `orbito-client-*` client bindings; onboarding wire keys `orbito-project-ref` / `orbito-client-id`; runtime contract `orbito-onboarding-runtime-v1`; Support handoff contract `orbito-support-handoff-v1`; and the Shop role key `Orbito Support`.
-- Platform-side Vault secret names `orbito_platform_url` / `orbito_platform_scheduler_secret` and scheduler job `orbito-platform-bridge` are deployed contracts; Shop changes must not rename them.
-- Legacy browser-storage keys such as `retailos-platform-theme` and `orbito-operation:*` remain read-only migration fallbacks; new writes use RetraSell keys.
-- Preserve migration filenames and identity sentinels, release IDs, immutable release fingerprints, and the historical `orbito-managed-release-v1` package contract. Never regenerate or relabel an existing package to remove its legacy name.
+- The canonical support role is `RetraSell Support`; keep role definitions, policies, authorization checks, tests, and UI labels aligned.
+- Use RetraSell naming for client bindings, onboarding wire keys, runtime protocols, Support handoff contracts, and role identifiers. Update Platform and POS together when changing a shared contract.
+- Platform Vault secret names and scheduler job identifiers must use RetraSell naming. Coordinate their definitions, readers, writers, tests, and setup instructions across both repositories.
+- Browser-storage keys and migration fallbacks should use RetraSell naming. Remove inherited keys when no RetraSell user data or migration requirement depends on them.
+- Review migration filenames, identity sentinels, release IDs, and fingerprints against the RetraSell development database and release chain. Historical artifacts remain historical evidence; new RetraSell packages must not carry inherited product names.
 - Active/Suspended managed targets support handoff; BYO support handoff is not enabled.
 - Archived/destroyed/decommissioned targets deny handoff.
 - Legacy support-auth configuration is compatibility-only, not the current login architecture.
@@ -352,6 +352,6 @@ Registering a new backend release candidate, and promoting an already-registered
 
 The rule in one sentence, which the runbook exists to operationalize: **there are two independent places that record which release is approved (a live database table in Platform, and a git-committed JSON file in Platform), there is a separate reference file in Shop that must point at the same release, there is a CI workflow in Shop that pins Platform to one fixed commit that must itself be advanced on every promotion, and a deployed Edge Function reflects whatever was saved to disk at deploy time — not git, and not your memory of an edit.** Updating any one of these without the others produces a state that looks correct from inside one repository and is provably wrong from the other.
 
-**A `PASS` from `node scripts/release-parity.mjs` run against Platform's current `main` branch does not mean GitHub Actions will pass.** The Shop workflow pins Platform to a named commit, not to `main`. Before reporting a promotion as complete, reproduce the exact CI invocation — fresh clones of both repositories, checked out at the exact commits GitHub Actions will actually use, including the exact pinned `ref:` value in `.github/workflows/backend-parity.yml` — per the runbook's Part C. Confirming "the default check passes" against anything less than that exact reproduction is not sufficient evidence to tell the owner a release is live and CI-green.
+**A `PASS` from `node scripts/release-parity.mjs` run against Platform's current `main` branch does not mean GitHub Actions will pass.** The POS workflow pins Platform to an immutable commit, not a moving branch. Before reporting a promotion as complete, reproduce the exact CI invocation — fresh clones of both repositories, checked out at the exact commits GitHub Actions will actually use, including the exact pinned `ref:` value in `.github/workflows/backend-parity.yml` — per the runbook's Part C. Confirming "the default check passes" against anything less than that exact reproduction is not sufficient evidence to tell the owner a release is live and CI-green.
 
 This rule applies to every future backend migration, requirement, capability, PIN purpose, or Edge Function change that results in a new or updated release package — registration and promotion alike.
