@@ -11,9 +11,15 @@ it uses approved Shop metadata without private Platform source. Internal paired
 Use native `supabase` from PATH, installed through the official Scoop bucket on
 Windows; no package runner or mandatory executable path is required.
 
-Support-v8 is source-approved (40 migrations/seven functions/ten requirements);
-v7 and v6 remain supported historical sources. The Platform approval migration
-20261030141736 and the three metadata-consuming Platform bundles await activation. Hosted activation and actual upgrades need separate owner action.
+As of 22 December 2026, **support-v11** is the sole approved fresh release:
+43 migrations, seven functions, 13 requirements, SHA-256
+`caa5a5d5af74fd97fee263330582fe5eefc5a5a35f4b66252cf736eb018b1e5c`.
+Support-v10 remains supported for existing installations but is not approved for
+new installations; earlier releases retain their individual historical policies.
+Platform's active selector and approval catalog, plus the Shop BYO manifest and
+catalog, agree on v11. The Platform and Shop source checks do not themselves prove
+a customer's installed source; each existing-Shop upgrade still requires the live
+Master review/approval/executor and a customer-specific exact-source assessment.
 Preserve original pins, pairing, owner, credentials, journals and checkpoint history.
 
 The former ungated terminal Managed path and BYO apply without separate Master
