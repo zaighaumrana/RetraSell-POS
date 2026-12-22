@@ -34,6 +34,9 @@ jobs:
       - name: Verify customer BYO and paired support-v11 preflight
         working-directory: RetraSell-POS
         run: node --test tests/byo-upgrade-preflight.test.mjs
+      - name: Run complete POS BYO and Support regression suites
+        working-directory: RetraSell-POS
+        run: node --test tests/byo-guided.test.mjs tests/customer-support.test.mjs
       - name: Verify approved support-v11 and supported historical releases
         working-directory: RetraSell
         run: node scripts/release-parity.mjs
