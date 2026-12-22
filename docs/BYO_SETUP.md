@@ -5,9 +5,13 @@
 > Platform sibling is `zaighaumrana/RetraSell`. The approved fresh release is
 > support-v11 (43 migrations, seven functions, 13 requirements; SHA-256
 > `caa5a5d5af74fd97fee263330582fe5eefc5a5a35f4b66252cf736eb018b1e5c`). Use the
-> current BYO guide above, not the historical branch/manual sequence below. Legacy
-> `orbito-*` pairing keys and wire identifiers remain compatibility contracts; this
-> notice does not rename or rewrite existing customer pairing data.
+> current BYO guide above, not the historical branch/manual sequence below. Current
+> installer pairing metadata uses the RetraSell keys `retrasell-project-ref` and
+> `retrasell-client-id`, and the installer validates `retrasell-client-*` bindings.
+> The support-v11 packaged runtime still exposes its fingerprinted predecessor
+> onboarding protocol and role identifiers; those are release-artifact contracts,
+> not the current pairing-file format. Any runtime rename requires a coordinated
+> successor package, migration, manifest/fingerprint and Platform catalog update.
 
 # Legacy cross-account BYO Shop setup reference
 
