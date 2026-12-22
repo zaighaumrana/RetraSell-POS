@@ -2105,3 +2105,7 @@ A coordinated successor POS backend release is required to rename the runtime pr
 
 ### Git
 Changes are on `fix/retrasell-production-parity`; PR #1 remains open and Draft against `main`. Production `main` was not modified. No merge or deployment was performed.
+
+
+### RetraSell POS installer and paired CI follow-up — 2026-12-22
+The full BYO installer `scripts/setup-byo.mjs` now excludes private setup files from the sibling `../RetraSell` checkout and verifies `retrasell-client-*` bindings, matching the Platform pairing metadata and new Platform forward migration. The lower-level BYO helper parses the RetraSell pairing metadata while the currently packaged support-v11 runtime contract remains unchanged pending a complete successor release. Updated the POS controlled-upgrade history note to avoid treating predecessor project naming or its former branch as current instructions. The Platform workflow now pins this PR's reviewed source commit `fb9d0e701648b2b05e3b525ff47b7b874f1696bf`; the POS workflow pins the reviewed Platform PR commit `64bd68c97b510d786c9898f084f5e762154e653f`. Both shared release runbooks were updated identically with these immutable pins. POS CI run 50967258475 passed on the prior current code head; a fresh paired run is pending after the pin and runbook updates. No POS release package inputs were changed after restoring the support-v11 packaged Edge Function files, so the approved support-v11 fingerprint remains valid. No hosted database or deployment was changed.
