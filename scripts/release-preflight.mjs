@@ -10,11 +10,12 @@ const root=resolve(import.meta.dirname,'..'),hash=x=>createHash('sha256').update
 const json=p=>JSON.parse(readFileSync(p,'utf8'));
 export class ReleasePreflightError extends Error {}
 const fail=message=>{throw new ReleasePreflightError('Preflight blocked: '+message)};
+export function isRetraSellShopRemote(remote){return /^(?:https?:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)zaighaumrana\/RetraSell-POS(?:\.git)?$/i.test(String(remote||'').trim());}
 export function customerReleasePreflight(shop=root,expectedSha){
  try{
   const manifest=json(resolve(shop,'scripts/byo-release-manifest.json')),catalog=json(resolve(shop,'scripts/backend-release-catalog.json')),policy=catalog[manifest.sha256];
   if(expectedSha&&!/^[a-f0-9]{64}$/.test(expectedSha))fail('use the complete approved target SHA-256 displayed by Platform.');
-  if(!/^[a-f0-9]{64}$/.test(manifest.sha256)||expectedSha&&manifest.sha256!==expectedSha||manifest.review_status!=='approved-shared'||!policy?.supported||!policy.approved_for_new||policy.release_id!==manifest.release_id||Object.values(catalog).filter(c=>c.approved_for_new).length!==1)fail('wrong or unapproved Shop checkout. Obtain the reviewed Shop development source or its explicitly approved immutable commit and match the target shown in Platform. Do not edit release metadata.');
+  if(!/^[a-f0-9]{64}$/.test(manifest.sha256)||expectedSha&&manifest.sha256!==expectedSha||manifest.review_status!=='approved-shared'||!policy?.supported||!policy.approved_for_new||policy.release_id!==manifest.release_id||Object.values(catalog).filter(c=>c.approved_for_new).length!==1)fail('wrong or unapproved RetraSell-POS checkout or release. Use the approved RetraSell-POS main source or its explicitly approved immutable commit and match the target shown in Platform. Do not edit release metadata.');
   const release=buildRelease(shop,{support:true});
   if(release.sha256!==manifest.sha256||release.migrations.length!==manifest.migrations||release.functions.length!==manifest.functions)fail(`Shop source differs from approved ${manifest.release_id} (${manifest.migrations} migrations / ${manifest.functions} functions). Restore the reviewed checkout; never regenerate the immutable release to bypass this check.`);
   const migrationManifest=release.migrations.map(({version,name,sha256})=>({version,name,sha256})),functionManifest=release.functions.map(({name,verify_jwt,sha256})=>({name,verify_jwt,sha256}));
@@ -25,7 +26,7 @@ export function customerReleasePreflight(shop=root,expectedSha){
   if(!/^[a-f0-9]{40}$/.test(manifest.backend_source_commit||''))fail('approved backend source revision missing. Restore the reviewed manifest.');
   const git=(...args)=>execFileSync('git',['-C',shop,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']});
   try{
-   if(!/github\.com[:/]zaighaumrana\/Orbitoshopv2-v1(?:\.git)?\s*$/i.test(git('remote','get-url','origin')))fail('this is not the approved Shop repository. Select the reviewed customer checkout.');
+   if(!isRetraSellShopRemote(git('remote','get-url','origin')))fail('origin must point to zaighaumrana/RetraSell-POS. Select the reviewed customer checkout.');
    git('merge-base','--is-ancestor',manifest.backend_source_commit,'HEAD');
    git('diff','--quiet',manifest.backend_source_commit,'--','supabase/migrations','supabase/functions','supabase/config.toml','scripts/backend-requirements.json');
   }catch(error){if(error instanceof ReleasePreflightError)throw error;fail('approved committed backend source cannot be established. Fetch the reviewed Shop history and preserve local changes; do not reset or adopt unknown source.');}
@@ -37,7 +38,7 @@ export function pairedReleasePreflight(shop,platform){
   const manifest=json(resolve(shop,'scripts/byo-release-manifest.json')),active=json(resolve(platform,'supabase/releases/active-shop-release.json'));
   const release=json(resolve(platform,'supabase/releases/shop-release-'+active.release_id+'.json')),{sha256,...body}=release;
   const source=readdirSync(resolve(shop,'supabase/migrations')).filter(f=>/^\d+_.+\.sql$/.test(f)).sort(),expected=release.migrations.map(m=>m.version+'_'+m.name+'.sql');
-  if(active.release_id!==manifest.release_id||active.sha256!==manifest.sha256||sha256!==active.sha256||hash(JSON.stringify(body))!==sha256||JSON.stringify(source)!==JSON.stringify(expected))fail(`incompatible release workspaces. Shop expects ${manifest.release_id} (${source.length} source migrations); Platform selects ${active.release_id} (${expected.length} packaged migrations). Shop: ${shop}. Platform: ${platform}. Check RETRASELL_PLATFORM_SOURCE and use reviewed compatible Platform development source or its explicitly approved immutable commit. Preserve local changes; do not regenerate packages. External customers: use node scripts/release-preflight.mjs instead; private Platform source is not required.`);
+  if(active.release_id!==manifest.release_id||active.sha256!==manifest.sha256||sha256!==active.sha256||hash(JSON.stringify(body))!==sha256||JSON.stringify(source)!==JSON.stringify(expected))fail(`incompatible release workspaces. Shop expects ${manifest.release_id} (${source.length} source migrations); Platform selects ${active.release_id} (${expected.length} packaged migrations). Shop: ${shop}. Platform: ${platform}. Check RETRASELL_PLATFORM_SOURCE and use a reviewed compatible Platform checkout or its explicitly approved immutable commit. Preserve local changes; do not regenerate packages. External customers: use node scripts/release-preflight.mjs instead; private Platform source is not required.`);
   const fresh=json(resolve(platform,'supabase/releases/approved-shop-releases.json')).filter(c=>c.approved_for_new);
   if(fresh.length!==1||fresh[0].release_id!==active.release_id||fresh[0].sha256!==active.sha256||!fresh[0].supported)fail('incompatible release workspaces: Platform approval catalog and active selector disagree. Restore the reviewed compatible Platform source; do not edit historical packages.');
   return {shop,platform,release_id:active.release_id,sha256};
