@@ -142,9 +142,11 @@ Both production repositories run the same release-parity validator against a pai
 
 Never use a moving branch name as the peer `ref:`. Pin the exact reviewed commit that the paired PR is intended to validate. Before changing a pin, verify that the commit exists in the named repository, contains the expected release metadata/source, and is reachable from the intended production history. For coordinated open PRs, record which PR head each workflow tests and the intended merge order. After a PR merges, verify the pinned commit remains reachable from the peer's `main`; update the pin and rerun CI if the selected merge strategy does not preserve that commit.
 
-For this coordinated RetraSell identity/parity PR, the reviewed production pair is:
-- Shop source: `RetraSell-POS/main` at `6e9701a485598e25c6736b58815737d8e1981c7e`.
-- Platform source: `RetraSell/main` at `9d4ebb20358b0641bf18921838855cdfcc23f778`.
+For this coordinated RetraSell identity/parity PR, the immutable peer pins are:
+- The Platform workflow pins the reviewed Shop PR source at `99353b917b1bc289ad0321bdf0f9d1a9b1b6b251`.
+- The Shop workflow pins the reviewed Platform PR source at `060192999f52aeba526d64dd976e34d72859b25d`.
+
+These are exact Git commits, not branch names. Each is an ancestor of the corresponding current PR head; keep the pins fixed to the intended reviewed source while the paired checks run.
 
 The Platform workflow's Shop checkout path and the Shop workflow's Platform checkout path must match the defaults used by `scripts/release-parity.mjs` and `scripts/check-release-parity.mjs`. Do not rename legacy protocol identifiers or immutable release fingerprints as part of changing these repository paths.
 

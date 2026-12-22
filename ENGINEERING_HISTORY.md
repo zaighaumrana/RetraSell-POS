@@ -2063,3 +2063,7 @@ Hosted database state, customer upgrade acceptance, and production deployment re
 
 ### Git
 Changes are on `fix/retrasell-production-parity`, intended for a Draft PR to `main`. No merge or deployment was authorized.
+
+
+### Paired CI pin alignment follow-up — 2026-12-22
+The Shop workflow pins the Platform peer to `060192999f52aeba526d64dd976e34d72859b25d`, which contains the strengthened cross-catalog parity validator. The Platform workflow pins the Shop peer to this PR's reviewed source commit `99353b917b1bc289ad0321bdf0f9d1a9b1b6b251`. The shared runbook now records both exact immutable peer pins. Both PRs remain unmerged; verify pin reachability and rerun both workflows after the intended merge order.
