@@ -36,7 +36,7 @@ This procedure targets a **new blank Shop**, not Client 1 (`kxmovywgshyltwusghhj
 ## The three inputs
 
 1. The new Shop's 20-letter project ref, with authorised access to that project.
-2. `orbito-shop-pairing.env`, downloaded from that client's Platform setup guide.
+2. `retrasell-shop-pairing.env`, downloaded from that client's Platform setup guide.
 3. A private `shop-runtime.env` containing the Shop's **server-side** `TURNSTILE_SECRET`.
 
 Keep both files outside Git repositories (for example, your Downloads/private setup folder). Do not paste their contents into chat, issue trackers, Platform, terminal history or screenshots. Pairing contains two distinct opaque bridge credentials and the Platform bridge endpoint. It contains no Shop service key, DB password, customer Supabase password, secret API key or customer PAT. The local operator's CLI authentication stays local.
@@ -71,14 +71,14 @@ Platform's browser uses `VITE_PLATFORM_URL`, `VITE_PLATFORM_ANON`, and **`VITE_T
 9. Validate local branch, file names/target metadata, permitted settings, CLI flags and account visibility without hosted writes:
 
 ```powershell
-npm run byo:setup -- --project-ref NEW_SHOP_REF --pairing-file "$env:USERPROFILE\Downloads\orbito-shop-pairing.env" --runtime-file "$env:USERPROFILE\Downloads\shop-runtime.env"
+npm run byo:setup -- --project-ref NEW_SHOP_REF --pairing-file "$env:USERPROFILE\Downloads\retrasell-shop-pairing.env" --runtime-file "$env:USERPROFILE\Downloads\shop-runtime.env"
 ```
 
 10. After the approved full migration release, install/deploy/verify using the same inputs:
 
 ```powershell
-npm run byo:setup -- --project-ref NEW_SHOP_REF --pairing-file "$env:USERPROFILE\Downloads\orbito-shop-pairing.env" --runtime-file "$env:USERPROFILE\Downloads\shop-runtime.env" --apply --remove-pairing
-Test-Path "$env:USERPROFILE\Downloads\orbito-shop-pairing.env"
+npm run byo:setup -- --project-ref NEW_SHOP_REF --pairing-file "$env:USERPROFILE\Downloads\retrasell-shop-pairing.env" --runtime-file "$env:USERPROFILE\Downloads\shop-runtime.env" --apply --remove-pairing
+Test-Path "$env:USERPROFILE\Downloads\retrasell-shop-pairing.env"
 ```
 
 The final command must return **False** after successful removal. On other operating systems, supply their absolute local paths. The tool installs application runtime and pairing separately, deploys exactly `login`, `account-admin`, `verify-pin`, `password-reset-request`, `public-track`, `platform-bridge` using server-side API bundling, and calls the protected runtime preflight. It suppresses raw CLI output, prints named progress/check failures, retains the pairing file on failure, and deletes it only after success when explicitly requested. Removal is a filesystem unlink, not forensic erasure; remove additional browser downloads/backups and delete the private runtime file when no longer needed. Existing Supabase function JWT settings are preserved: only the opaque-credential bridge disables gateway JWT. [CLI deployment and secret flags](https://supabase.com/docs/reference/cli/supabase-functions-deploy).
