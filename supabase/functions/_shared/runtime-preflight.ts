@@ -1,11 +1,11 @@
-export const RUNTIME_CONTRACT = 'orbito-onboarding-runtime-v1'
+export const RUNTIME_CONTRACT = 'retrasell-onboarding-runtime-v1'
 export const REQUIRED_FUNCTIONS = ['login','account-admin','verify-pin','password-reset-request','public-track']
 
 export async function runtimeProbe(req: Request, name: string, required: string[]) {
   // Public version attestation only; no configuration or operation authority.
   if(req.method==='POST'&&req.headers.get('x-retrasell-support-policy')==='v1')return Response.json({contract:'retrasell-owner-consent-v1',function:name},{headers:{'Cache-Control':'no-store'}})
-  if (!req.headers.has('x-orbito-preflight')) return null
-  const supplied = req.headers.get('x-orbito-preflight') || ''
+  if (!req.headers.has('x-retrasell-preflight')) return null
+  const supplied = req.headers.get('x-retrasell-preflight') || ''
   const expected = Deno.env.get('PLATFORM_BRIDGE_CALL_SECRET') || ''
   const digest = async (value: string) => new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))
   const [a,b] = await Promise.all([digest(supplied),digest(expected)])
@@ -36,7 +36,7 @@ export async function checkRuntime(admin: any, status: any) {
   const functions = await Promise.all(REQUIRED_FUNCTIONS.map(async name => {
     try {
       const response = await fetch(`${url}/functions/v1/${name}`,{method:'POST',redirect:'error',signal:AbortSignal.timeout(5000),
-        headers:{Authorization:`Bearer ${anon}`,apikey:anon,'x-orbito-preflight':call,'Content-Type':'application/json'},body:'{}'})
+        headers:{Authorization:`Bearer ${anon}`,apikey:anon,'x-retrasell-preflight':call,'Content-Type':'application/json'},body:'{}'})
       if (!response.ok) { await response.body?.cancel();return [name,false,false,false] }
       const result = await response.json()
       const deployed = result?.contract===RUNTIME_CONTRACT && result.function===name
