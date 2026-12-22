@@ -1,5 +1,13 @@
 # Support-v9 source approval and hosted activation preparation
 
+> **Current release status — 22 December 2026:** this is the historical v9 source
+> approval record. The currently approved fresh release is support-v11 (43
+> migrations, seven functions, 13 requirements; SHA-256
+> `caa5a5d5af74fd97fee263330582fe5eefc5a5a35f4b66252cf736eb018b1e5c`). Preserve
+> the v9 fingerprint and approval evidence unchanged; do not treat this record as
+> the current fresh-install target or as hosted activation authorization.
+
+
 31 October 2026. Owner-authorized source promotion for hosted acceptance; not independent final release certification. Do not treat source approval as hosted activation. Both existing PRs remain Draft/Open and unmerged.
 
 Exact approved source release: support-v9, 60f0abe1ee5c5d1b7e2410a58acffa158a4514edb45c20f6f704745008c7d367; backend source 46aa53af323ac495e0fc5fcb1fd81de6663cf9d8. The immutable package remains byte-for-byte unchanged: raw SHA256 e6b534245effbc47918758f4d686413a53610d87b05090a31ec8792a8c5eaac8, 41 migrations / 7 functions / 11 requirements. V8 af64c402ff72fb4ef4d72b892786c53a000d45ecb4045c4f9a7e89db51cf5dd4 remains supported and immutable. Its 40-migration prefix and seven function packages are unchanged.
