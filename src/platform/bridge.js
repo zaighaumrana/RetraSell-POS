@@ -9,7 +9,7 @@ export function createPlatformBridge(client, storage = localStorage) {
       // A successful authenticated Shop read can acknowledge a response lost
       // after commit. Clear only that actor's exact observed request identity.
       if(actorId){
-        const key=`orbito-resupply-request:${actorId}`,pending=storage.getItem(key)
+        const key=`retrasell-resupply-request:${actorId}`,pending=storage.getItem(key)
         if(pending&&data?.paper_requests?.some(r=>r.request_id===pending))storage.removeItem(key)
       }
       return data
@@ -19,7 +19,7 @@ export function createPlatformBridge(client, storage = localStorage) {
       resupplyActor = actorId
       resupplyFlight = (async () => {
         if (!actorId) throw new Error('Please sign in again.')
-        const key = `orbito-resupply-request:${actorId}`
+        const key = `retrasell-resupply-request:${actorId}`
         // Persist BEFORE sending: a timeout/reload retries the same identity.
         let requestId = storage.getItem(key)
         if (!requestId) {
