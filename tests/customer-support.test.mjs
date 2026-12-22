@@ -32,7 +32,7 @@ test('Support text, ticket attributes, resolution and uncertain drafts render es
 test('Help & Support navigation grants only Owner/Manager and never privileged handoff identity',()=>{
  const s=readFileSync(new URL('../src/shared.js',import.meta.url),'utf8');const access=s.slice(s.indexOf('export const ACCESS'),s.indexOf('export function can'));
  for(const role of ['Business Owner','Manager'])assert.match(access.split('\n').find(l=>l.includes("'"+role+"':")),/customer-support/);
- for(const role of ['Cashier','Technician','RetraSell Support'])assert.doesNotMatch(access.split('\n').find(l=>l.includes("'"+role+"':")),/customer-support/);
+ for(const role of ['Cashier','Technician','Orbito Support'])assert.doesNotMatch(access.split('\n').find(l=>l.includes("'"+role+"':")),/customer-support/);
 });
 test('optional Support package is reproducible, explicit, JWT protected and preserves the six-function default',()=>{
  const ordinary=buildRelease(),future=buildRelease(undefined,{support:true});assert.equal(ordinary.functions.length,6);assert.equal(future.functions.length,7);
@@ -41,9 +41,9 @@ test('optional Support package is reproducible, explicit, JWT protected and pres
  assert.deepEqual(future,buildRelease(undefined,{support:true}));assert.notEqual(ordinary.sha256,future.sha256);
  for(const fn of future.functions)for(const file of fn.files)assert.equal(file.content,readFileSync(new URL('../supabase/functions/'+file.path,import.meta.url),'utf8').replaceAll('\r\n','\n'));
  const selected=JSON.parse(readFileSync(new URL('../scripts/byo-release-manifest.json',import.meta.url),'utf8'));
- assert.deepEqual(JSON.parse(readFileSync(new URL('../../RetraSell/supabase/releases/shop-release-'+selected.release_id+'.json',import.meta.url),'utf8')),future,'selected immutable release exactly matches current backend source');
- const v2=JSON.parse(readFileSync(new URL('../../RetraSell/supabase/releases/shop-release-support-v2.json',import.meta.url),'utf8'));assert.equal(v2.sha256,'144d918859db1007cccfbed724d1988a043ca1e5fef42ce694dee6df1a603414');assert.equal(v2.migrations.length,34);
- const v1=JSON.parse(readFileSync(new URL('../../RetraSell/supabase/releases/shop-release-support-v1.json',import.meta.url),'utf8'));assert.equal(v1.sha256,'0c3298e97a1b9f479170644281499f9e6a0155209eedb9f242b1bcf85c7bcc01');assert.equal(v1.migrations.length,33);
+ assert.deepEqual(JSON.parse(readFileSync(new URL('../../orbito/supabase/releases/shop-release-'+selected.release_id+'.json',import.meta.url),'utf8')),future,'selected immutable release exactly matches current backend source');
+ const v2=JSON.parse(readFileSync(new URL('../../orbito/supabase/releases/shop-release-support-v2.json',import.meta.url),'utf8'));assert.equal(v2.sha256,'144d918859db1007cccfbed724d1988a043ca1e5fef42ce694dee6df1a603414');assert.equal(v2.migrations.length,34);
+ const v1=JSON.parse(readFileSync(new URL('../../orbito/supabase/releases/shop-release-support-v1.json',import.meta.url),'utf8'));assert.equal(v1.sha256,'0c3298e97a1b9f479170644281499f9e6a0155209eedb9f242b1bcf85c7bcc01');assert.equal(v1.migrations.length,33);
  assert.doesNotMatch(readFileSync(new URL('../src/main.js',import.meta.url),'utf8'),/shop-release-support-v1/);
 });
 test('BYO hash enrollment targets distinct exact projects and accepts only dedicated Support settings',()=>{
