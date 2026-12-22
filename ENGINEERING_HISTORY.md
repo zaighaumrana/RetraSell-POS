@@ -2133,3 +2133,11 @@ This entry records the final sweep corrections to the Platform release builder's
 
 ### Validation and impact
 The shared release runbook was compared byte-for-byte across both PR branches and matches. No `main` branch was changed. No hosted database, customer project, migration, function, or frontend deployment was changed by this documentation audit.
+
+
+## 2026-12-23 — Cross-repository naming and immutable-contract policy
+
+- Clarified the current identity rule in `AGENTS.md`: all newly introduced RetraSell identifiers use RetraSell naming, while identifiers embedded in already-approved, fingerprinted releases remain unchanged until a coordinated successor release is prepared.
+- Explicitly documented the support-v11 runtime protocol and role identifiers as intentional compatibility exceptions, not current product branding. A future rename requires tracing and updating Platform and POS readers/writers, migrations, policies, functions, UI, tests, release manifests/catalogs, approval records, fingerprints, CI pins, and setup instructions together.
+- Prohibited manual edits to approved artifacts or fingerprint changes made solely to cosmetically remove predecessor names. A successor must be regenerated, independently verified, and promoted through the shared backend release runbook.
+- This is an instruction/documentation clarification only. No runtime code, database migration, approved release artifact, secret, hosted project, or production `main` branch was changed.
