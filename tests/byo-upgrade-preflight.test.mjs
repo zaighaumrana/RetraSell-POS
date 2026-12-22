@@ -21,7 +21,11 @@ test('customer integrity needs no Platform input; one correct and one stale pair
   assert.throws(()=>pairedReleasePreflight(root,temp),error=>/incompatible release workspaces/.test(error.message)&&/43 source migrations/.test(error.message)&&/38 packaged migrations/.test(error.message)&&/RETRASELL_PLATFORM_SOURCE/.test(error.message));
  }finally{rmSync(temp,{recursive:true,force:true});}
 });
-test('customer preflight accepts only the production RetraSell-POS origin',()=>{\n for(const remote of ['https://github.com/zaighaumrana/RetraSell-POS.git','git@github.com:zaighaumrana/RetraSell-POS.git','ssh://git@github.com/zaighaumrana/RetraSell-POS.git'])assert.equal(isRetraSellShopRemote(remote),true);\n for(const remote of ['https://github.com/zaighaumrana/Orbitoshopv2-v1.git','https://github.com/zaighaumrana/RetraSell.git','https://github.com/other/RetraSell-POS.git',''])assert.equal(isRetraSellShopRemote(remote),false);\n});\ntest('native PATH discovery selects a compatible executable and keeps explicit override support',()=>{
+test('customer preflight accepts only the production RetraSell-POS origin',()=>{
+ for(const remote of ['https://github.com/zaighaumrana/RetraSell-POS.git','git@github.com:zaighaumrana/RetraSell-POS.git','ssh://git@github.com/zaighaumrana/RetraSell-POS.git'])assert.equal(isRetraSellShopRemote(remote),true);
+ for(const remote of ['https://github.com/zaighaumrana/Orbitoshopv2-v1.git','https://github.com/zaighaumrana/RetraSell.git','https://github.com/other/RetraSell-POS.git',''])assert.equal(isRetraSellShopRemote(remote),false);
+});
+test('native PATH discovery selects a compatible executable and keeps explicit override support',()=>{
  const temp=mkdtempSync(join(tmpdir(),'retrasell-native-path-'));
  try{
   const first=join(temp,'first'),second=join(temp,'second');mkdirSync(first);mkdirSync(second);
