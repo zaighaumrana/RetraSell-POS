@@ -14,14 +14,18 @@ acknowledgments are not installation receipts. The customer-side journal remains
 authoritative for local operations; Platform cannot read it. This document replaces
 the older branch/manual deployment sequence in `BYO_SETUP.md`.
 
-The current source-approved fresh release is support-v8 (40 migrations, seven
-functions), fingerprint af64c402ff72fb4ef4d72b892786c53a000d45ecb4045c4f9a7e89db51cf5dd4.
-Hosted activation and customer installation are separate owner operations. The new
-Platform control-plane approval migration 20261030141736 and the three selector-
-consuming Platform bundles must be activated before v8 operations; see
-[the source approval handoff](POS_CANDIDATE_UPGRADE_GUIDE.md). Support-v6
-remains a supported historical source. Never repin an unresolved operation or use
-a database reset as recovery.
+The current approved fresh release is **support-v11** (43 migrations, seven
+functions and 13 requirements), fingerprint
+`caa5a5d5af74fd97fee263330582fe5eefc5a5a35f4b66252cf736eb018b1e5c`.
+The Platform active selector and approval catalog select v11; the Shop BYO manifest
+and release catalog select the same immutable release. For Managed provisioning,
+Platform installs its committed v11 package. For customer-operated BYO, the
+preflight rebuilds the release from this RetraSell-POS checkout's own
+`supabase/migrations` and `supabase/functions`, then verifies the manifest,
+catalog, source commit and fingerprints. Customer BYO does not require private
+Platform source. Support-v10 and earlier remain historical/supported only according
+to their catalog policy; v10 is not approved for new installations. Never repin an
+unresolved operation or use a database reset as recovery.
 
 ## Prepare customer-side files and tooling
 
@@ -216,4 +220,4 @@ part of the customer stages. Technical upgrade reference:
 [CONTROLLED_BACKEND_UPGRADES.md](CONTROLLED_BACKEND_UPGRADES.md).
 
 
-30 October 2026 candidate notice: support-v8 POS Catalog work is unpromoted. Use the approved source for this operational procedure; see [candidate gates and recovery](POS_CANDIDATE_UPGRADE_GUIDE.md). Do not install from the POS feature source or bypass its intentionally failing approved-release preflight.
+Historical 30 October 2026 candidate notice (superseded): support-v8 POS Catalog work was unpromoted at that checkpoint. The current approved fresh release is support-v11 as stated above. Do not follow the old candidate instructions or bypass the RetraSell-POS customer release preflight.
