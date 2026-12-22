@@ -143,8 +143,8 @@ Both production repositories run the same release-parity validator against a pai
 Never use a moving branch name as the peer `ref:`. Pin the exact reviewed commit that the paired PR is intended to validate. Before changing a pin, verify that the commit exists in the named repository, contains the expected release metadata/source, and is reachable from the intended production history. For coordinated open PRs, record which PR head each workflow tests and the intended merge order. After a PR merges, verify the pinned commit remains reachable from the peer's `main`; update the pin and rerun CI if the selected merge strategy does not preserve that commit.
 
 For this coordinated RetraSell identity/parity PR, the immutable peer pins are:
-- The Platform workflow pins the reviewed Shop PR source at `99353b917b1bc289ad0321bdf0f9d1a9b1b6b251`.
-- The Shop workflow pins the reviewed Platform PR source at `060192999f52aeba526d64dd976e34d72859b25d`.
+- The Platform workflow pins the reviewed Shop PR source at `fb9d0e701648b2b05e3b525ff47b7b874f1696bf`.
+- The Shop workflow pins the reviewed Platform PR source at `64bd68c97b510d786c9898f084f5e762154e653f`.
 
 These are exact Git commits, not branch names. Each is an ancestor of the corresponding current PR head; keep the pins fixed to the intended reviewed source while the paired checks run.
 
