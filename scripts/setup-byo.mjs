@@ -22,7 +22,7 @@ function providerWriteState(j){
 export function outsideRepos(path){
  if(!existsSync(dirname(resolve(path))))throw new ConfigurationError('Private output folder is unavailable. Create a restricted folder outside both repositories, then reuse the original journal and filenames.');
  const absolute=resolve(path),physical=existsSync(absolute)?realpathSync(absolute):join(realpathSync(dirname(absolute)),absolute.split(/[\\/]/).at(-1));
- for(const repo of [root,resolve(root,'../orbito')]){const rel=relative(existsSync(repo)?realpathSync(repo):repo,physical);if(!isAbsolute(rel)&&rel!=='..'&&!rel.startsWith('..'+sep))throw Error('Keep setup files outside both repositories.');}return absolute;
+ for(const repo of [root,resolve(root,'../RetraSell')]){const rel=relative(existsSync(repo)?realpathSync(repo):repo,physical);if(!isAbsolute(rel)&&rel!=='..'&&!rel.startsWith('..'+sep))throw Error('Keep setup files outside both repositories.');}return absolute;
 }
 export function nativeCliCandidates(env=process.env,home=homedir()){
  const executable=process.platform==='win32'?'supabase.exe':'supabase',candidates=(env.PATH||env.Path||'').split(sep==='\\'?';':':').filter(Boolean).map(p=>join(p,executable));
@@ -140,7 +140,7 @@ export async function setupByo(args,deps={}){
    if(opt['--acceptance']==='core'||(!opt['--acceptance']&&!journal.supportInstalled)){
     diagnosticContext.phase='owner_onboarding';
     const observed=await core(['--phase','status','--project-ref',project,'--release-sha',release.sha256,'--cli',cli],coreDeps);
-    if(observed?.owner_account!=='active'||!observed.onboarded||String(observed.platform_client_id)!==client||observed.client_binding!=='orbito-client-'+client)throw new InstallerError('prerequisites');
+    if(observed?.owner_account!=='active'||!observed.onboarded||String(observed.platform_client_id)!==client||observed.client_binding!=='retrasell-client-'+client)throw new InstallerError('prerequisites');
     if(await ask(`After checking the independent frontend, real CAPTCHA login and six-step completion, type CORE ACCEPT ${project} to record owner-reported core acceptance (Support optional):`)!==`CORE ACCEPT ${project}`)throw new InstallerError('cancelled');
     journal.coreAcceptance={kind:'owner-reported',scope:'core',recorded_at:new Date().toISOString()};save();report('Core acceptance recorded locally as owner-reported. Support is optional and is not verified by this receipt. --enroll may be performed separately later.');return journal;
    }
@@ -154,7 +154,7 @@ export async function setupByo(args,deps={}){
   if(['Runtime verified','Waiting for owner','Waiting for onboarding','Support enrollment pending'].includes(journal.state)){
    observation=await core(['--phase','status','--project-ref',project,'--release-sha',release.sha256,'--cli',cli],coreDeps);
    if(observation?.platform_client_id!=null&&String(observation.platform_client_id)!==client)throw Error('Observed Shop belongs to another client.');
-   if(observation?.client_binding!=null&&observation.client_binding!=='orbito-client-'+client)throw Error('Observed Shop binding changed.');
+   if(observation?.client_binding!=null&&observation.client_binding!=='retrasell-client-'+client)throw Error('Observed Shop binding changed.');
    journal.state=observation?.owner_account!=='active'?'Waiting for owner':!observation.onboarded?'Waiting for onboarding':'Support enrollment pending';save();
    if(!opt['--enroll']||journal.state!=='Support enrollment pending'){report(journal.state+'. Complete the current secure Platform/Shop owner step, then resume this journal.');return journal;}
   }
@@ -172,7 +172,7 @@ export async function setupByo(args,deps={}){
    const config=outsideRepos(opt['--config']||journal.config||join(dirname(journalPath),'support-target-'+project+'.json'));
    if(!existsSync(config)){
     observation||=await core(['--phase','status','--project-ref',project,'--release-sha',release.sha256,'--cli',cli],coreDeps);
-    if(observation?.owner_account!=='active'||!observation.onboarded||String(observation.platform_client_id)!==client||observation.client_binding!=='orbito-client-'+client)throw Error('Confirmed owner, completed onboarding and exact binding required.');
+    if(observation?.owner_account!=='active'||!observation.onboarded||String(observation.platform_client_id)!==client||observation.client_binding!=='retrasell-client-'+client)throw Error('Confirmed owner, completed onboarding and exact binding required.');
     const target={platform_ref:new URL(pairing.values.PLATFORM_BRIDGE_ENDPOINT).hostname.split('.')[0],project_ref:project,client_id:Number(client),source_id:observation.source_id,client_binding:observation.client_binding,request_id:randomUUID(),pairing_mode:'byo',scopes:['ticket:create','ticket:read']};
     writeFileSync(config,JSON.stringify(target,null,2)+'\n',{flag:'wx',mode:0o600,flush:true});report('Public Support target prepared locally with a stable request identity.');
    }
