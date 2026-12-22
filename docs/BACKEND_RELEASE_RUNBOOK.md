@@ -2,7 +2,7 @@
 
 This document exists because registering and promoting `support-v11` required discovering, one failure at a time, **seven separate files across two repositories** that all encode some part of "which backend release is current." Four of those seven were missed on the first pass of real promotion work and only surfaced because the actual validator was re-run against the actual pinned CI reference, not assumed from a plan. This runbook is the fix: follow it exactly, in order, and verify at every checkpoint it names. Skipping a verification step here is how the original gap went unnoticed for several commits.
 
-**This file must exist, identically, in both `Orbitoshopv2-v1` (Shop) and `orbito` (Platform).** An agent or developer working in only one repo must be able to complete an entire promotion correctly from this one document, without needing to have the other repo open to know what it also requires.
+**This runbook is shared and kept byte-identical in both production repositories: `zaighaumrana/RetraSell` (Platform) and `zaighaumrana/RetraSell-POS` (Shop). Both repositories use `main` as their sole production branch; all PRs target `main`.**
 
 ## The one concept that causes every mistake here
 
@@ -17,7 +17,7 @@ Updating one does **not** update the other. Nothing in the system keeps them in 
 
 The second recurring mistake: **a deployed Edge Function is a snapshot of whatever was on disk at the moment `supabase functions deploy` ran — not of what's in git, and not of what you intended to save.** If you edit a function's source, the edit must actually be saved to disk, confirmed with `git diff`, *before* you deploy — not after. Deploying first and committing "the same change" afterward can silently ship the old file if the edit was never actually written. Always `git diff` the exact file immediately before deploying it.
 
-The third recurring mistake: **testing the release-parity script against the Platform repository's current `development` branch proves nothing about what GitHub Actions will see.** The Shop repository's CI workflow pins the Platform repository to one fixed, named commit (see Part C below). That pin is itself a file that must be advanced as part of every promotion. Testing against Platform's live `development` HEAD instead of that exact pinned commit will report success while the actual CI check still fails.
+The third recurring mistake: **testing against a moving branch or a different peer commit proves nothing about what GitHub Actions will see.** Both production repositories pin the peer repository to an immutable commit in `.github/workflows/backend-parity.yml`. The exact two pins and checkout paths are part of the cross-repository release contract and must be checked together.
 
 ---
 
@@ -40,15 +40,16 @@ The third recurring mistake: **testing the release-parity script against the Pla
 | 13 | `supabase/releases/active-shop-release.json` | Platform | **Promotion** |
 | 14 | Redeploy every Edge Function that imports #12, transitively | Platform | **Promotion** |
 | 15 | `scripts/byo-release-manifest.json` | Shop | **Promotion** |
-| 16 | `.github/workflows/backend-parity.yml` — pinned `ref:` | Shop | **Promotion** |
+| 16 | `RetraSell-POS/.github/workflows/backend-parity.yml` — pinned Platform `ref:` | Shop | **Promotion / paired parity** |
+| 17 | `RetraSell/.github/workflows/backend-parity.yml` — pinned Shop `ref:` | Platform | **Coordinated parity** |
 
-Sixteen touch points, nine repos×files for registration, seven for promotion. None of them is optional; several (#3/#6, #8/#11) are easy to think you've "already done" because a sibling file with a similar name was touched earlier in the same session.
+Seventeen touch points across the two production repositories. The Shop release catalog and Platform release catalog must agree on every release's approval state and successor, and both CI workflows must pin the intended peer commit.
 
 ---
 
 ## Part A — Registering a new candidate
 
-Do this once you have a new, committed, additive migration on Shop `development` (or a feature branch) that you want to make available for a future release.
+Do this once you have a new, committed, additive migration on Shop `main` (or a feature branch) that you want to make available for a future release.
 
 ### A1. Shop repo
 
@@ -114,10 +115,11 @@ This phase alone changes nothing visible: nothing currently reads `approved_for_
    ```
    then trace any `_shared` helper hits (e.g. a module two levels removed from the registry) to whichever top-level function imports *that* helper, so the full transitive set is redeployed, not just the direct importers. Deploy each by name; confirm the deploy actually shipped the new content by checking that the function's listed version number and `updated_at` advanced (an unchanged version number after a deploy command means the deploy didn't pick up your edit).
 5. **`scripts/byo-release-manifest.json`** (Shop repo) — replace its entire contents with the new release's `release_id`, `review_status: "approved-shared"`, `sha256`, `migrations` count, `functions` count, and `backend_source_commit`.
+6. **`scripts/backend-release-catalog.json`** (Shop repo) — promote the entry keyed by the release SHA to match the Platform catalog exactly: `approved_for_new`, `supported`, `successor`, `upgrade_policy`, `compatibility`, `required_evidence`, `review_status`, `backend_source_commit`, `requirements`, `migrations`, and `functions`. Update successor values on all older entries to match the Platform catalog. Preserve the existing migration and function manifests byte-for-byte.
 
 ### B3. Verify promotion — against the right thing
 
-From Platform, against its own current `development`:
+From Platform, against its own `main`:
 ```
 node scripts/release-parity.mjs
 ```
@@ -131,27 +133,33 @@ now correctly **fails** with `Unpromoted registered candidate required`. This is
 
 ---
 
-## Part C — The CI pin (Shop repo, after every promotion, without exception)
+## Part C — Paired CI pins (both repositories, after every coordinated release change)
 
-`.github/workflows/backend-parity.yml` checks out the Platform repository at a **fixed commit hash**, not at `development`, for CI stability. Every prior promotion (check `git log --follow -- .github/workflows/backend-parity.yml` for the exact precedent before assuming this runbook is out of date) was followed by a dedicated commit advancing this one `ref:` value to the new Platform promotion commit. This is mechanical — one 40-character hash changes, nothing else — but it is still a change to CI/release infrastructure, so **flag it for explicit sign-off before applying it**, same as the ledger line in A2.4.
+Both production repositories run the same release-parity validator against a paired checkout. Each workflow checks out its own repository and pins the peer repository at an immutable commit SHA:
 
-```yaml
-ref: <the Platform promotion commit from Phase 1/2 above>
+- **RetraSell Platform** `.github/workflows/backend-parity.yml` checks out `zaighaumrana/RetraSell-POS` at the exact Shop `ref:`, under path `RetraSell-POS`.
+- **RetraSell POS** `.github/workflows/backend-parity.yml` checks out `zaighaumrana/RetraSell` at the exact Platform `ref:`, under path `RetraSell`.
+
+Never use a moving branch name as the peer `ref:`. Pin the exact reviewed commit that the paired PR is intended to validate. Before changing a pin, verify that the commit exists in the named repository, contains the expected release metadata/source, and is reachable from the intended production history. For coordinated open PRs, record which PR head each workflow tests and the intended merge order. After a PR merges, verify the pinned commit remains reachable from the peer's `main`; update the pin and rerun CI if the selected merge strategy does not preserve that commit.
+
+For this coordinated RetraSell identity/parity PR, the reviewed production pair is:
+- Shop source: `RetraSell-POS/main` at `6e9701a485598e25c6736b58815737d8e1981c7e`.
+- Platform source: `RetraSell/main` at `9d4ebb20358b0641bf18921838855cdfcc23f778`.
+
+The Platform workflow's Shop checkout path and the Shop workflow's Platform checkout path must match the defaults used by `scripts/release-parity.mjs` and `scripts/check-release-parity.mjs`. Do not rename legacy protocol identifiers or immutable release fingerprints as part of changing these repository paths.
+
+**Reproduce the exact CI invocation using fresh clones and the exact refs in both workflows:**
+
+```sh
+git clone https://github.com/zaighaumrana/RetraSell-POS.git RetraSell-POS
+git -C RetraSell-POS checkout <exact Shop ref from the Platform workflow>
+git clone https://github.com/zaighaumrana/RetraSell.git RetraSell
+git -C RetraSell checkout <exact Platform ref from the Shop workflow>
+cd RetraSell
+node scripts/release-parity.mjs --shop-root ../RetraSell-POS --platform-root .
 ```
 
-Find the exact current value first (`grep "ref:" .github/workflows/backend-parity.yml`), and use the established commit-message convention (`[CF-Pages-Skip] Pin v<N> parity to coordinated Platform source`) so this commit doesn't trigger an unrelated Cloudflare Pages rebuild.
-
-**To genuinely know whether CI will pass — not merely hope — reproduce the exact CI invocation, not an approximation of it:**
-
-```
-git clone <shop-repo-url> shop-check && cd shop-check && git checkout <the exact commit you pushed>
-git clone <platform-repo-url> platform-check && cd platform-check
-git checkout <the exact ref now in backend-parity.yml>
-node scripts/release-parity.mjs --shop-root ../shop-check --platform-root .
-```
-Only a `PASS` from *this* invocation — fresh clones, at the exact commits GitHub Actions will actually use — is real confirmation. A `PASS` against Platform's live `development`, or against your own local working tree, proves something different and weaker.
-
----
+Only a `PASS` from this invocation, using fresh clones and the exact immutable refs that CI checks out, confirms source-level parity for that pair. A pass against a different local checkout or a moving `main` head proves something different. This remains source-level evidence, not hosted database, customer upgrade, or deployment acceptance.
 
 ## Closing checklist before calling a promotion done
 
@@ -159,7 +167,7 @@ Only a `PASS` from *this* invocation — fresh clones, at the exact commits GitH
 - [ ] The live database table and the static `approved-shop-releases.json` agree (query one, read the other, compare by eye).
 - [ ] `git diff` on `shop-release-registry.ts` showed the real change immediately before each deploy, not after.
 - [ ] Every function transitively depending on the registry was redeployed, and each one's version number actually advanced.
-- [ ] `scripts/byo-release-manifest.json` (Shop) reflects the new release.
-- [ ] The CI pin in `.github/workflows/backend-parity.yml` was advanced, in its own flagged, sign-off commit.
-- [ ] The exact CI invocation (fresh clones, exact commits, exact pinned ref) was reproduced locally and printed `PASS` — not just the default check against whatever `development` currently is.
+- [ ] `scripts/byo-release-manifest.json` and `scripts/backend-release-catalog.json` (Shop) reflect the new release and match the Platform catalog's approval/successor metadata.
+- [ ] Both repositories' `.github/workflows/backend-parity.yml` peer pins and checkout paths identify the intended immutable commits.
+- [ ] The exact paired CI invocation (fresh clones, exact commits, both pinned refs) was reproduced locally and printed `PASS`.
 - [ ] `--candidate support-v<N>` now correctly fails with `Unpromoted registered candidate required` — confirming the release genuinely left candidate state rather than quietly remaining in it.

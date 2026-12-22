@@ -1,10 +1,10 @@
 name: Backend release parity
 on:
   pull_request:
-    branches: [development]
+    branches: [main]
     paths: ['supabase/**', 'scripts/**', '.github/workflows/backend-parity.yml', 'package.json', 'AGENTS.md']
   push:
-    branches: [development]
+    branches: [main]
     paths: ['supabase/**', 'scripts/**', '.github/workflows/backend-parity.yml', 'package.json', 'AGENTS.md']
   workflow_dispatch:
 permissions:
@@ -15,22 +15,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: Orbitoshopv2-v1
+          path: RetraSell-POS
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          repository: zaighaumrana/orbito
+          repository: zaighaumrana/RetraSell
           # Immutable compatible Platform snapshot: valid before/during/after
           # merges and feature-branch retirement; private access is CI-only.
-          ref: 7e8a58f9dca3abcc5affe52c03612ec345915199
-          path: orbito
+          ref: 060192999f52aeba526d64dd976e34d72859b25d
+          path: RetraSell
           fetch-depth: 0
           persist-credentials: false
           token: ${{ secrets.RETRASELL_RELEASE_READ_TOKEN || github.token }}
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Verify approved support-v10 and supported historical releases
-        working-directory: orbito
+      - name: Verify approved support-v11 and supported historical releases
+        working-directory: RetraSell
         run: node scripts/release-parity.mjs

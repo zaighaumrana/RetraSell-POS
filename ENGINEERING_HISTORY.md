@@ -2038,3 +2038,28 @@ Data-only addition; no code path reads this file at request time. Confirmed via 
 None. No capability, migration, or availability changes for any shop.
 ### Git
 `development` at `bff63c451ea11950b2dd7d17ccb7cbe73d742cc1`, confirmed matching `origin/development` and independently reproduced from a fresh GitHub clone.
+
+
+## 2026-12-22 — Align RetraSell POS production parity and release catalog
+Branch: `fix/retrasell-production-parity`; base `main`.
+
+### Purpose
+Move the Shop-side parity workflow and release metadata to the new RetraSell production repository pair, and reconcile the support-v11 promotion state with Platform.
+
+### Changed
+Updated the Shop CI workflow to run for PRs/pushes targeting `main`, check out `zaighaumrana/RetraSell` at an immutable peer commit, and execute the shared release-parity validator from the `RetraSell` checkout. Updated the local parity script's default Platform path, Shop repository instructions, and the byte-identical shared release runbook. Reconciled all 11 Shop release-catalog entries with the Platform catalog: support-v11 is now `approved-shared` and the sole fresh-install release; support-v10 is no longer the fresh selector; historical successor pointers now match Platform.
+
+### Decisions and compatibility
+The `Orbito Support` role, `orbito-client-*` bindings, onboarding wire keys/protocols, Platform Vault/scheduler names, old browser-storage migration fallbacks, migration identity sentinels, release IDs/fingerprints, and `orbito-managed-release-v1` package contract remain unchanged. The support-v11 package SHA and its migration/function manifests were preserved.
+
+### Validation
+Read-only comparison found 13 metadata mismatches across the 11 paired catalog entries before correction. After correction, all Platform/Shop catalog metadata fields match. The Shop manifest already pointed to support-v11 with `approved-shared`; the `20261108120000_register_shifts.sql` source matches the packaged SQL byte-for-byte. CI is pending the paired PR run.
+
+### Deployment / DB impact
+GitHub source only. No hosted Supabase migration, database, Edge Function, customer project, or frontend deployment was changed.
+
+### Deferred / deliberately unchanged
+Hosted database state, customer upgrade acceptance, and production deployment remain separate owner-gated work. No immutable release artifact or historical migration was regenerated.
+
+### Git
+Changes are on `fix/retrasell-production-parity`, intended for a Draft PR to `main`. No merge or deployment was authorized.
