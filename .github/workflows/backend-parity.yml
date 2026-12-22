@@ -2,10 +2,10 @@ name: Backend release parity
 on:
   pull_request:
     branches: [main]
-    paths: ['supabase/**', 'scripts/**', '.github/workflows/backend-parity.yml', 'package.json', 'AGENTS.md']
+    paths: ['supabase/**', 'scripts/**', 'src/**', 'tests/**', 'public/**', 'index.html', 'vite.config.*', 'package.json', 'package-lock.json', '.github/workflows/backend-parity.yml', 'AGENTS.md']
   push:
     branches: [main]
-    paths: ['supabase/**', 'scripts/**', '.github/workflows/backend-parity.yml', 'package.json', 'AGENTS.md']
+    paths: ['supabase/**', 'scripts/**', 'src/**', 'tests/**', 'public/**', 'index.html', 'vite.config.*', 'package.json', 'package-lock.json', '.github/workflows/backend-parity.yml', 'AGENTS.md']
   workflow_dispatch:
 permissions:
   contents: read
