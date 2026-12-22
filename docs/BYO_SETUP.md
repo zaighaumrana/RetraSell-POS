@@ -1,4 +1,13 @@
-> Historical manual setup record. For supported fresh BYO provisioning use [BYO_GUIDED_SETUP.md](BYO_GUIDED_SETUP.md), the in-app fresh BYO wizard and the approved release preflight. The dated branch/manual deployment steps below are not current customer instructions; use reviewed development or an explicitly approved immutable source revision.
+> Historical manual setup record. For supported fresh BYO provisioning use [BYO_GUIDED_SETUP.md](BYO_GUIDED_SETUP.md), the in-app fresh BYO wizard and the approved release preflight. The dated branch/manual deployment steps below are not current customer instructions.
+>
+> **Current repository and release status — 22 December 2026:** the Shop repository is
+> `zaighaumrana/RetraSell-POS`, with `main` as its sole production branch; the
+> Platform sibling is `zaighaumrana/RetraSell`. The approved fresh release is
+> support-v11 (43 migrations, seven functions, 13 requirements; SHA-256
+> `caa5a5d5af74fd97fee263330582fe5eefc5a5a35f4b66252cf736eb018b1e5c`). Use the
+> current BYO guide above, not the historical branch/manual sequence below. Legacy
+> `orbito-*` pairing keys and wire identifiers remain compatibility contracts; this
+> notice does not rename or rewrite existing customer pairing data.
 
 # Legacy cross-account BYO Shop setup reference
 
@@ -9,7 +18,7 @@ Numerical Client 1 is no longer an exclusion; the historical protected project
 remains excluded by exact project identity. Do not follow this legacy sequence
 to install or reset the new Client 1.
 
-**Current staged Support release (2026-10-19):** use
+**Historical staged Support release checkpoint (2026-10-19):** use
 [SUPPORT_AUTOMATION.md](SUPPORT_AUTOMATION.md) and
 `scripts/byo-support-release.mjs` for full/additive migrations plus functions and
 the customer-local enrollment/hash handoff. The original `byo-setup.mjs` below
