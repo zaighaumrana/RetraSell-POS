@@ -2117,3 +2117,17 @@ Corrected the remaining POS Support test's Platform sibling path to `../../Retra
 ## 2026-12-22: Final obsolete repository identity sweep
 
 Final obsolete-identity sweep: corrected the Platform release builder's default sibling checkout/output paths from the obsolete `../orbito/` checkout to `../RetraSell/`. Marked the older OrbitoShop `PROJECT_STATUS.md` as a historical snapshot rather than current RetraSell Shop status. Kept the old repository name in a negative BYO remote test because rejecting that retired origin is an intentional regression guard. The serialized `orbito-managed-release-v1` release contract and `Orbito Support` legacy role checks remain compatibility-sensitive and were not renamed without a coordinated cross-repository contract migration.
+
+## 2026-12-22 — Documentation preservation and history audit
+
+### Main-to-PR comparison
+Recompared all documentation paths changed by POS PR #1 against `main`, including `AGENTS.md`, every changed `docs/*` file, and `ENGINEERING_HISTORY.md`. No original documentation file was deleted or shortened by line count. `AGENTS.md` is 357 lines versus 354 on `main`. All edited upgrade and support guides are equal in length or longer: BYO Guided Setup 224 versus 220; BYO Setup 97 versus 88; Controlled Backend Upgrades 297 versus 285; Existing-shop upgrade 41 versus 35; Icon Settings 38 versus 29; Inventory Retirement 55 versus 45; POS Candidate Upgrade Guide 58 versus 41; Support v9 Source Approval 28 versus 20. `PROJECT_STATUS.md` is retained and explicitly marked as a historical OrbitoShop snapshot. The shared `docs/BACKEND_RELEASE_RUNBOOK.md` is byte-identical to the Platform PR version.
+
+### Rule changes and justified removals
+The working rules replace the old `orbito`/`Orbitoshopv2-v1` repository paths and former development-branch assumptions with the current RetraSell Platform/POS repositories and `main` PR policy. The old product's support role, runtime/handoff identifiers and support-v11 fingerprinted files were not removed or rewritten in place. The approved support-v11 package is immutable release input; renaming those contracts requires a successor package, updated migration/manifest/fingerprint/catalog, and coordinated Platform/POS changes. The old repository name remains in a negative BYO remote test because rejecting that retired origin is intentional. Historical status and release evidence remain in the original documents with current-status notices, rather than being deleted or rewritten as if the old events never happened.
+
+### Corrections covered by this history
+This entry records the final sweep corrections to the Platform release builder's sibling checkout path, the `PROJECT_STATUS.md` historical-status notice and its current guidance reference, and the earlier final-sweep test and documentation path corrections. The POS README was not changed in this PR; current operating guidance is in `AGENTS.md` and the current release documentation.
+
+### Validation and impact
+The shared release runbook was compared byte-for-byte across both PR branches and matches. No `main` branch was changed. No hosted database, customer project, migration, function, or frontend deployment was changed by this documentation audit.
