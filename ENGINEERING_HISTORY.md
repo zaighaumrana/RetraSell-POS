@@ -2071,3 +2071,11 @@ The Shop workflow pins the Platform peer to `060192999f52aeba526d64dd976e34d7285
 
 ### Paired CI access result — 2026-12-22
 GitHub Actions run `50956519872` attempted the updated Shop workflow against the reviewed RetraSell Platform commit but stopped during the private peer checkout with GitHub's `Repository not found` response. The parity validator did not execute. Configure `RETRASELL_RELEASE_READ_TOKEN` in this repository with Contents read access to both private production repositories, then rerun the failed workflow. This is an access/configuration blocker, not a parity pass or a source-code test failure.
+
+### Customer BYO support-v11 alignment — 2026-12-22
+The customer release preflight now recognizes only the production `zaighaumrana/RetraSell-POS` origin (HTTPS, SSH and SCP-style Git remotes), and its recovery text refers to the approved `main` source or an explicitly approved immutable commit. Paired preflight guidance now refers to a reviewed compatible RetraSell Platform checkout rather than the retired development-source workflow. The BYO regression test now checks support-v11's exact 43-migration / 7-function package SHA and uses the sibling `../RetraSell` checkout. It also tests accepted and rejected Git remote identities.
+
+The POS parity workflow now runs `node --test tests/byo-upgrade-preflight.test.mjs` before the paired release-catalog validator. Current BYO and existing-Shop guidance now identifies support-v11 as the approved fresh release. Historical v8/v10 procedures and evidence were retained and explicitly labelled historical; their full technical bodies were not shortened or rewritten. The historical v10 feature report remains intact with a current-release notice.
+
+### Validation
+GitHub Actions run `50960874004` is the targeted CI run for the final Shop PR head and is being checked for both the BYO regression test and paired release parity. The earlier parity-only run `50960752857` passed. No hosted Supabase migration, customer project, Edge Function, frontend deployment, or production-branch change was performed.
