@@ -1,4 +1,4 @@
- > **Historical status snapshot.** This document records the earlier OrbitoShop client baseline and its owner-confirmed status at the time of writing. It is retained as project history, not as current RetraSell Shop instructions or a statement that the `development` branch is the current production baseline. Current repository identity and release instructions are maintained in the RetraSell-POS README and release documentation.
+ > **Historical status snapshot.** This document records the earlier OrbitoShop client baseline and its owner-confirmed status at the time of writing. It is retained as project history, not as current RetraSell Shop instructions or a statement that the `development` branch is the current production baseline. Current repository identity and release instructions are maintained in `AGENTS.md` and the current release documentation.
 
 # OrbitoShop integrated client status
 
