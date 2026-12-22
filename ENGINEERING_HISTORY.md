@@ -2052,6 +2052,8 @@ Updated the Shop CI workflow to run for PRs/pushes targeting `main`, check out `
 ### Decisions and compatibility
 The `Orbito Support` role, `orbito-client-*` bindings, onboarding wire keys/protocols, Platform Vault/scheduler names, old browser-storage migration fallbacks, migration identity sentinels, release IDs/fingerprints, and `orbito-managed-release-v1` package contract remain unchanged. The support-v11 package SHA and its migration/function manifests were preserved.
 
+**Subsequent implementation clarification — 2026-12-22:** the installer/pairing work recorded later in this history supersedes the `orbito-client-*` statement above for newly generated pairing metadata and current Shop binding values. Current pairing metadata is `retrasell-project-ref` / `retrasell-client-id`, and the current installer verifies `retrasell-client-*`. The support-v11 packaged runtime protocol, `Orbito Support` role, and other fingerprinted release inputs remain unchanged until a coordinated successor release. The earlier paragraph is retained as a dated decision snapshot, not current installer guidance.
+
 ### Validation
 Read-only comparison found 13 metadata mismatches across the 11 paired catalog entries before correction. After correction, all Platform/Shop catalog metadata fields match. The Shop manifest already pointed to support-v11 with `approved-shared`; the `20261108120000_register_shifts.sql` source matches the packaged SQL byte-for-byte. CI is pending the paired PR run.
 
