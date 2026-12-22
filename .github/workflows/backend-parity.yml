@@ -31,6 +31,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Install RetraSell POS dependencies
+        working-directory: RetraSell-POS
+        run: npm ci
+      - name: Create synthetic public POS build configuration
+        working-directory: RetraSell-POS
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          const ref = 'abcdefghijklmnopqrst';
+          const claims = Buffer.from(JSON.stringify({ role: 'anon', ref, exp: Math.floor(Date.now() / 1000) + 3600 })).toString('base64url');
+          appendFileSync(process.env.GITHUB_ENV, [
+            'VITE_SUPABASE_URL=https://' + ref + '.supabase.co',
+            'VITE_SUPABASE_ANON=fixture.' + claims + '.fixture',
+            'VITE_TURNSTILE_SITE_KEY=synthetic-ci-site-key-12345',
+            ''
+          ].join('\\n'));
+          NODE
+      - name: Build RetraSell POS with synthetic public configuration
+        working-directory: RetraSell-POS
+        run: npm run build
       - name: Verify customer BYO and paired support-v11 preflight
         working-directory: RetraSell-POS
         run: node --test tests/byo-upgrade-preflight.test.mjs
