@@ -15,9 +15,9 @@ export async function startSupportHandoff(token,onSuccess) {
  try {
   if(!/^[a-f0-9]{64}$/.test(token))throw new Error('Invalid support link.')
   const {data,error}=await sb.functions.invoke('login',{body:{mode:'support-handoff',token}})
-  if(error || data?.ok!==true || data.profile?.role!=='RetraSell Support')throw new Error('Support authorization expired, was already used, or could not be verified.')
+  if(error || data?.ok!==true || data.profile?.role!=='Orbito Support')throw new Error('Support authorization expired, was already used, or could not be verified.')
   const established=await establishLoginSession(data)
-  if(!established.ok || established.session?.employee?.role!=='RetraSell Support')throw new Error('Support profile could not be verified.')
+  if(!established.ok || established.session?.employee?.role!=='Orbito Support')throw new Error('Support profile could not be verified.')
   await onSuccess(established.session)
  } catch {
   await _clearSession()
