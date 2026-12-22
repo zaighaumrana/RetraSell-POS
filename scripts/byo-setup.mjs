@@ -98,7 +98,7 @@ export async function runSetup(args,deps={}){
   method:'POST',redirect:'error',signal:AbortSignal.timeout(30000),headers:{Authorization:'Bearer '+pairing.values.PLATFORM_BRIDGE_CALL_SECRET,'Content-Type':'application/json'},body:'{"operation":"preflight"}',
  });
  if(!response.ok){await response.body?.cancel();fail('FAIL: Shop runtime preflight unavailable. Check the complete migration release and function deployment; pairing file retained.');}
- const result=await response.json();const missing=REQUIRED.filter(k=>result.contract!=='retrasell-onboarding-runtime-v1'||result.checks?.[k]!==true);
+ const result=await response.json();const missing=REQUIRED.filter(k=>result.contract!=='orbito-onboarding-runtime-v1'||result.checks?.[k]!==true);
  if(result.checks?.owner_reservation && result.client_binding!=='retrasell-client-'+pairing.metadata['client-id'])fail('FAIL: Shop is bound to a different client; pairing file retained.');
  if(missing.length)fail('FAIL runtime checks: '+missing.join(', ')+'. Fix setup and rerun; pairing file retained.');
  report('PASS: backend runtime preflight only. CAPTCHA secret matching and hostname are NOT verified. Owner reservation and initial config delivery are verified separately by Platform Provision Shop.');
