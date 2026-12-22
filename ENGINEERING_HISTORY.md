@@ -2067,3 +2067,7 @@ Changes are on `fix/retrasell-production-parity`, intended for a Draft PR to `ma
 
 ### Paired CI pin alignment follow-up — 2026-12-22
 The Shop workflow pins the Platform peer to `060192999f52aeba526d64dd976e34d72859b25d`, which contains the strengthened cross-catalog parity validator. The Platform workflow pins the Shop peer to this PR's reviewed source commit `99353b917b1bc289ad0321bdf0f9d1a9b1b6b251`. The shared runbook now records both exact immutable peer pins. Both PRs remain unmerged; verify pin reachability and rerun both workflows after the intended merge order.
+
+
+### Paired CI access result — 2026-12-22
+GitHub Actions run `50956519872` attempted the updated Shop workflow against the reviewed RetraSell Platform commit but stopped during the private peer checkout with GitHub's `Repository not found` response. The parity validator did not execute. Configure `RETRASELL_RELEASE_READ_TOKEN` in this repository with Contents read access to both private production repositories, then rerun the failed workflow. This is an access/configuration blocker, not a parity pass or a source-code test failure.

@@ -150,6 +150,10 @@ These are exact Git commits, not branch names. Each is an ancestor of the corres
 
 The Platform workflow's Shop checkout path and the Shop workflow's Platform checkout path must match the defaults used by `scripts/release-parity.mjs` and `scripts/check-release-parity.mjs`. Do not rename legacy protocol identifiers or immutable release fingerprints as part of changing these repository paths.
 
+### Private cross-repository checkout permissions
+
+Both repositories are private. Configure the `RETRASELL_RELEASE_READ_TOKEN` Actions secret in **both** repositories. Use a fine-grained token with `Contents: Read-only` access to both `zaighaumrana/RetraSell` and `zaighaumrana/RetraSell-POS`. The `github.token` fallback is scoped to the workflow's own repository and cannot read the private peer repository. A checkout error such as `Repository not found` means the supplied credential is missing, expired, or not authorized for the peer repository; resolve that before interpreting the parity job as a code failure.
+
 **Reproduce the exact CI invocation using fresh clones and the exact refs in both workflows:**
 
 ```sh
