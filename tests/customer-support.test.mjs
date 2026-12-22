@@ -32,7 +32,7 @@ test('Support text, ticket attributes, resolution and uncertain drafts render es
 test('Help & Support navigation grants only Owner/Manager and never privileged handoff identity',()=>{
  const s=readFileSync(new URL('../src/shared.js',import.meta.url),'utf8');const access=s.slice(s.indexOf('export const ACCESS'),s.indexOf('export function can'));
  for(const role of ['Business Owner','Manager'])assert.match(access.split('\n').find(l=>l.includes("'"+role+"':")),/customer-support/);
- for(const role of ['Cashier','Technician','Orbito Support'])assert.doesNotMatch(access.split('\n').find(l=>l.includes("'"+role+"':")),/customer-support/);
+ for(const role of ['Cashier','Technician','RetraSell Support'])assert.doesNotMatch(access.split('\n').find(l=>l.includes("'"+role+"':")),/customer-support/);
 });
 test('optional Support package is reproducible, explicit, JWT protected and preserves the six-function default',()=>{
  const ordinary=buildRelease(),future=buildRelease(undefined,{support:true});assert.equal(ordinary.functions.length,6);assert.equal(future.functions.length,7);
