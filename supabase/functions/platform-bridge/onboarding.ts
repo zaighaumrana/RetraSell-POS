@@ -29,7 +29,7 @@ export async function onboardingOperation(admin: any, body: any) {
   try {
     const { data, error } = await admin.auth.admin.inviteUserByEmail(payload.owner_email, {
       redirectTo: redirect.href,
-      data: { owner_name: payload.owner_name, retrasell_bootstrap_request: claim.request_id },
+      data: { owner_name: payload.owner_name, orbito_bootstrap_request: claim.request_id },
     })
     if (error || !data?.user) {
       // SDK fetch failures may be returned, rather than thrown. A network/5xx
