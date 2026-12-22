@@ -102,7 +102,7 @@ checks do not prove the widget key pair or successful browser CAPTCHA.
 Replace the example Client ID/ref with the independently reviewed Platform target:
 
 ```powershell
-node scripts/setup-byo.mjs --journal "PRIVATE_FOLDER\journal.json" --client-id 1 --project-ref NEW_SHOP_REF --pairing-file "PRIVATE_FOLDER\orbito-shop-pairing.env" --runtime-file "PRIVATE_FOLDER\runtime.env" --public-config "PRIVATE_FOLDER\public-shop.json" --mode fresh
+node scripts/setup-byo.mjs --journal "PRIVATE_FOLDER\journal.json" --client-id 1 --project-ref NEW_SHOP_REF --pairing-file "PRIVATE_FOLDER\retrasell-shop-pairing.env" --runtime-file "PRIVATE_FOLDER\runtime.env" --public-config "PRIVATE_FOLDER\public-shop.json" --mode fresh
 ```
 
 Explicitly review **fresh** versus **existing**. Fresh requires an empty eligible
