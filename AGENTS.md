@@ -92,7 +92,7 @@ the classification, corrections, remaining limits and merge order in the PR hand
 - Platform must not collect customer service-role keys, DB passwords or customer PATs.
 - Preserve authenticated UUID/operator identity as Platform master authorization.
 - `admin_username` is an alias; `VITE_PLATFORM_AUTH_EMAIL` grants no role.
-- Historical `the inherited placeholder administrator email` is not a required replacement Auth account.
+- Historical bootstrap email placeholders are not valid RetraSell operator identities.
 - Do not weaken Platform or Shop CAPTCHA to fix an integration issue.
 - Fail closed when authorization, identity, pairing or required audit cannot be verified.
 - Use existing trusted server boundaries; browser role/identity inputs are not authority.
@@ -102,14 +102,14 @@ the classification, corrections, remaining limits and merge order in the PR hand
 - Preserve single-use consumption, lifecycle rechecks and client/project/binding/source checks.
 - Keep grant plaintext transient; remove the URL fragment before Shop initialization.
 - Do not store grants in logs, analytics, query strings, browser storage or application tables.
-- The canonical support role is `RetraSell Support`; keep role definitions, policies, authorization checks, tests, and UI labels aligned.
+- The support role is a shared Platform/POS backend contract. Rename it only through one coordinated release that updates role data, policies, function checks, UI, tests, and migrations in both repositories.
 - Use RetraSell naming for client bindings, onboarding wire keys, runtime protocols, Support handoff contracts, and role identifiers. Update Platform and POS together when changing a shared contract.
 - Platform Vault secret names and scheduler job identifiers must use RetraSell naming. Coordinate their definitions, readers, writers, tests, and setup instructions across both repositories.
 - Browser-storage keys and migration fallbacks should use RetraSell naming. Remove inherited keys when no RetraSell user data or migration requirement depends on them.
 - Review migration filenames, identity sentinels, release IDs, and fingerprints against the RetraSell development database and release chain. Historical artifacts remain historical evidence; new RetraSell packages must not carry inherited product names.
 - Active/Suspended managed targets support handoff; BYO support handoff is not enabled.
 - Archived/destroyed/decommissioned targets deny handoff.
-- Legacy support-auth configuration is compatibility-only, not the current login architecture.
+- Use the current verified handoff/session authorization flow; do not add a second support-authentication path.
 - Keep bridge source and call credentials separate; do not change scheduler cadence.
 
 ## 6. Lifecycle and retention
