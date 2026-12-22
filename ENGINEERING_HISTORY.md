@@ -2081,3 +2081,27 @@ The POS parity workflow now runs `node --test tests/byo-upgrade-preflight.test.m
 GitHub Actions run `50960874004` passed on the code/workflow head `2c26665584a26ceb687df29d7db3c5692cc42ec3`: the new customer BYO and paired preflight regression test passed, followed by the paired support-v11 release-parity validator. The current PR head adds only documentation and engineering-history updates after that successful code run; no executable code or workflow changed after the successful test. The earlier parity-only run `50960752857` also passed. No hosted Supabase migration, customer project, Edge Function, frontend deployment, or production-branch change was performed.
 The same documentation-only follow-up added current support-v11/main-branch notices to the archival BYO_SETUP, support-v9 icon-preferences, and support-v9 source-approval records. Their original historical instructions, release fingerprints and evidence remain intact; the legacy manual BYO sequence is explicitly superseded by BYO_GUIDED_SETUP.
 
+
+## 2026-12-22 — Correct RetraSell POS package identity and paired checkout paths
+Branch: `fix/retrasell-production-parity`; PR #1 targets `main`.
+
+### Purpose
+Complete the POS-side repository/package identity corrections identified in the final sweep and align local BYO instructions with the RetraSell production repository pair.
+
+### Changed
+Renamed the npm package from `orbitoshopv2` to `retrasell-pos` in both `package.json` and the root package entry in `package-lock.json`. Corrected the POS Support test's Platform sibling path to `../../RetraSell/`. Updated the Platform BYO customer-upgrade scripts, rendered guide and regression expectations to use the RetraSell POS checkout, its `main` branch and the `RetraSell-POS` controlled-upgrade URL. Updated the POS BYO CLI's sibling Platform checkout path and pairing metadata parser to the RetraSell namespaced metadata keys. Updated the POS resupply retry-storage key to the RetraSell namespace. The POS working-rules document retains its original detailed engineering and Managed/BYO parity content; its inherited compatibility section now describes coordinated RetraSell naming rather than requiring old-product identifiers.
+
+### Decisions
+No old product/repository identity is a customer compatibility requirement for these development repositories. However, Edge Function and migration files included in the approved support-v11 package must be changed only together with a rebuilt successor package, updated manifest/fingerprint and matching Platform release catalog. A partial rename inside those packaged files would make the existing immutable release fingerprint false. Their coordinated backend contract rename is therefore explicitly deferred to the successor release work, not retained as a permanent compatibility obligation.
+
+### Validation
+Static review confirms package and lockfile names agree, old sibling checkout paths are removed from the changed tests, and the active Platform BYO guide uses POS `main`. The package-impacting support-v11 Edge Function files were restored unchanged after identifying that they are fingerprinted release inputs. Full POS Support regression, package installation/build, and paired release parity are pending current-head CI; this entry does not claim those checks passed.
+
+### Deployment / DB impact
+Source-only changes. No POS Supabase migration, customer project, hosted function, frontend deployment, or production database was modified.
+
+### Deferred / deliberately unchanged
+A coordinated successor POS backend release is required to rename the runtime preflight contract, support role/handoff protocol and Auth bootstrap metadata end-to-end. It must include any required forward migration, rebuilt release artifact, POS manifest, Platform catalog and immutable CI peer pins. No old product compatibility obligation is being asserted.
+
+### Git
+Changes are on `fix/retrasell-production-parity`; PR #1 remains open and Draft against `main`. Production `main` was not modified. No merge or deployment was performed.
