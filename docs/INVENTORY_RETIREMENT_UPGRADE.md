@@ -1,5 +1,15 @@
 # Support-v10: inventory retirement and shared custom entry
 
+> **Current release status — 22 December 2026:** this is the historical v10 feature
+> and promotion record. The currently approved fresh release is support-v11
+> (43 migrations, seven functions, 13 requirements; SHA-256
+> `caa5a5d5af74fd97fee263330582fe5eefc5a5a35f4b66252cf736eb018b1e5c`).
+> Support-v10 remains supported for existing installations but is not approved for
+> new installations. Do not use this document's v10 fingerprint as a fresh BYO or
+> Managed target; follow the current BYO/Managed procedures and the exact
+> source-to-target plan for an existing Shop. All v10 details below are retained
+> unchanged as historical release evidence.
+
 31 October 2026. Source publication and upgrade preparation only. Existing feature PRs remain Draft/Open and unmerged. No hosted SQL, customer upgrade, frontend/Edge deployment or provider change is performed by this work.
 
 The owner-approved Custom item bar spans the workspace above Catalog and Inventory, retaining the original draft, Cart and sale handler. Inventory with the new capability uses Manage stock: Add, Remove or Set exact quantity, followed by a reason and inventory-purpose PIN approval. Retire permanently removes remaining sellable stock and hides the SKU from active Inventory/POS. Retired history is read-only. Retirement retains the inventory row, sale/payment/return references and immutable movement history; it is not physical deletion. Historical returns remain available without restocking the retired SKU. Existing item creation is unchanged.
