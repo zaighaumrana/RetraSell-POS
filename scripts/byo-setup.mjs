@@ -18,7 +18,7 @@ export function parseEnv(text,allowed){
  const values={},metadata={};
  for(const line of text.split(/\r?\n/)){
   if(!line.trim())continue;
-  if(line.startsWith('#')){const match=/^# orbito-([a-z-]+): (.+)$/.exec(line);if(match)metadata[match[1]]=match[2];continue;}
+  if(line.startsWith('#')){const match=/^# retrasell-([a-z-]+): (.+)$/.exec(line);if(match)metadata[match[1]]=match[2];continue;}
   const match=/^([A-Z][A-Z0-9_]*)=(.+)$/.exec(line);
   if(!match || !allowed.includes(match[1]) || Object.hasOwn(values,match[1]) || /[\x00-\x1f]/.test(match[2]))fail('Invalid or unapproved environment entry. Use only the documented names; values are never printed.');
   values[match[1]]=match[2];
@@ -43,7 +43,7 @@ function privateFile(path,root){
  const resolved=realpathSync(resolve(path));
  const inside=base=>{const rel=relative(base,resolved);return !isAbsolute(rel) && rel!=='..' && !rel.startsWith('..'+sep)};
  if(inside(root) || !statSync(resolved).isFile())fail('Save secret files outside the Shop repository.');
- const platformSibling=resolve(root,'../orbito');
+ const platformSibling=resolve(root,'../RetraSell');
  if(inside(platformSibling))fail('Save secret files outside the Platform repository.');
  if(statSync(resolved).size>16384)fail('Environment file is too large.');
  return resolved;
@@ -98,8 +98,8 @@ export async function runSetup(args,deps={}){
   method:'POST',redirect:'error',signal:AbortSignal.timeout(30000),headers:{Authorization:'Bearer '+pairing.values.PLATFORM_BRIDGE_CALL_SECRET,'Content-Type':'application/json'},body:'{"operation":"preflight"}',
  });
  if(!response.ok){await response.body?.cancel();fail('FAIL: Shop runtime preflight unavailable. Check the complete migration release and function deployment; pairing file retained.');}
- const result=await response.json();const missing=REQUIRED.filter(k=>result.contract!=='orbito-onboarding-runtime-v1'||result.checks?.[k]!==true);
- if(result.checks?.owner_reservation && result.client_binding!=='orbito-client-'+pairing.metadata['client-id'])fail('FAIL: Shop is bound to a different client; pairing file retained.');
+ const result=await response.json();const missing=REQUIRED.filter(k=>result.contract!=='retrasell-onboarding-runtime-v1'||result.checks?.[k]!==true);
+ if(result.checks?.owner_reservation && result.client_binding!=='retrasell-client-'+pairing.metadata['client-id'])fail('FAIL: Shop is bound to a different client; pairing file retained.');
  if(missing.length)fail('FAIL runtime checks: '+missing.join(', ')+'. Fix setup and rerun; pairing file retained.');
  report('PASS: backend runtime preflight only. CAPTCHA secret matching and hostname are NOT verified. Owner reservation and initial config delivery are verified separately by Platform Provision Shop.');
  if(opt['remove-pairing']){(deps.remove||unlinkSync)(pairPath);report('PASS: pairing file removed after successful installation. Verify removal and delete extra downloaded copies.');}
