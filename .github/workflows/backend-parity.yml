@@ -72,3 +72,24 @@ jobs:
       - name: Verify approved support-v11 and supported historical releases
         working-directory: RetraSell
         run: node scripts/release-parity.mjs
+
+  generate-lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Regenerate package lock
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Emit lockfile for reviewed PR update
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          console.log('LOCKFILE_BASE64_BEGIN');
+          console.log(readFileSync('package-lock.json').toString('base64'));
+          console.log('LOCKFILE_BASE64_END');
+          NODE
