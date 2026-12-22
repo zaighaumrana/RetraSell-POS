@@ -23,7 +23,7 @@ jobs:
           repository: zaighaumrana/RetraSell
           # Immutable compatible Platform snapshot: valid before/during/after
           # merges and feature-branch retirement; private access is CI-only.
-          ref: 060192999f52aeba526d64dd976e34d72859b25d
+          ref: 64bd68c97b510d786c9898f084f5e762154e653f
           path: RetraSell
           fetch-depth: 0
           persist-credentials: false
