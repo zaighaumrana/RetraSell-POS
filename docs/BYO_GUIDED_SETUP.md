@@ -67,9 +67,12 @@ recovery and optional Support enrollment; do not delete pairing early.
 Download the exact client's pairing file. It contains generated project/client
 metadata and bridge credentials. Match it to the independent intended target in
 Platform; never edit or regenerate it to bypass a mismatch. Positive Client IDs,
-including a legitimate new Client 1 after Platform reset, are supported. The old
-protected project `kxmovywgshyltwusghhj` remains blocked by exact project identity.
-Platform and Shop must be different Supabase projects.
+including a legitimate new Client 1 after Platform reset, are supported. Shop project
+refs are supplied for each environment and validated against the pairing metadata,
+public configuration and authenticated Supabase CLI account. The historical
+`kxmovywgshyltwusghhj` project was deleted and is no longer a permanent installer
+exclusion; this does not bypass target, pairing or authorization checks. Platform
+and Shop must be different Supabase projects.
 
 In Notepad, create `runtime.env` in that private folder. Use Save as type **All
 files** so it is not saved as `runtime.env.txt`. Paste the one-line template and
