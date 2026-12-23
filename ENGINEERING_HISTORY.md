@@ -2147,3 +2147,10 @@ The shared release runbook was compared byte-for-byte across both PR branches an
 
 - Corrected the retained manual BYO reference in `docs/BYO_SETUP.md` to use the current Platform-generated `retrasell-shop-pairing.env` filename in its input description, validation command, apply command, and cleanup check. The current guided setup already used that filename; the old `orbito-shop-pairing.env` spelling was a stale cross-repository reference.
 - This does not change the pairing file's contents, secrets, metadata keys, CLI behavior, or the historical status of the manual procedure. No runtime code, release artifact, migration, hosted project, or production `main` branch was changed.
+
+
+## 2026-12-23 — Environment-neutral Shop acceptance records
+
+- Updated the human acceptance plan to keep the exact disposable Shop project ref, dashboard URL and region in a private, untracked acceptance record outside the repository. The committed plan retains only the requirement to verify the selected target, its public configuration, and the Platform/Shop pairing.
+- The POS installer target remains operator-supplied through --project-ref and is cross-checked against the generated Platform pairing metadata, public Supabase URL/JWT, and the authenticated CLI account before writes. No fixed Shop project ref was added or removed in this change.
+- The inherited protected-project exclusion is intentionally unchanged pending a separate provenance and ownership review. No Shop runtime code, release artifact, migration, hosted project, secret, deployment, or production main branch was changed.
