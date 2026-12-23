@@ -113,6 +113,15 @@ The PR's direct POS runtime changes are narrow compared with the Platform PR, bu
 - [ ] Check desktop and narrow/mobile layouts, loading/empty/error/success states, console errors, failed network calls and visible product identity.
 - [ ] Verify no Platform-only administrator action is available to a Shop user and no Shop owner action leaks into Platform authority.
 
+## 8A. Post-acceptance-plan change verification: retired Shop project exclusion
+
+These checks were added after the original acceptance plan was registered. They have **not yet been performed**. Automated regression/CI is supporting evidence only; do not mark these cases PASS from CI results.
+
+- [ ] **S-BYO-TARGET-1 — Valid disposable Shop project remains eligible:** Using the paired disposable Platform and Shop projects, run the actual BYO setup/preflight from a clean operator environment with the intended valid Shop project reference and matching Platform pairing metadata. Confirm the former permanent denylist no longer blocks a valid, correctly paired Shop target and that the installer reaches the expected authorization/next-step boundary. Do not apply migrations or deploy functions solely to satisfy this focused check. Record sanitized output and both tested PR commit SHAs.
+- [ ] **S-BYO-TARGET-2 — Existing safeguards still reject mismatches:** In safe preflight-only attempts, test a malformed Shop project reference and a valid but mismatched/cross-project target or pairing value. Confirm each is rejected before provider mutation. Verify the rejection is attributable to the relevant format, pairing, public configuration or CLI visibility check, rather than the retired historical denylist. Do not use production credentials or perform writes against a mismatched target. Record sanitized evidence.
+
+The former deleted project's reference may appear in regression fixtures, but it must not act as an active runtime blacklist. These focused checks do not replace the broader fresh BYO installation and onboarding acceptance cases above.
+
 ## 9. Defect handling and acceptance record
 
 For every failure record: test ID, date/time (Asia/Karachi), environment label, exact project ref in the private untracked acceptance record, deployed commit SHA, user role, exact steps, expected result, actual result, sanitized screenshot/log/network evidence, severity, defect/PR reference, fix commit and retest result. Never commit hosted identifiers, secrets or personal customer data.
@@ -127,6 +136,8 @@ For every failure record: test ID, date/time (Asia/Karachi), environment label, 
 | S-SUP | Support enrollment and one-time handoff | NOT STARTED | |
 | S-UPG | Existing-Shop upgrade and recovery | NOT STARTED | |
 | S-UI | POS owner walkthrough and browser checks | NOT STARTED | |
+| S-BYO-TARGET-1 | Valid paired disposable Shop target accepted by BYO preflight | NOT STARTED | |
+| S-BYO-TARGET-2 | Malformed/mismatched Shop target rejected before writes | NOT STARTED | |
 
 ### Exit criteria
 
