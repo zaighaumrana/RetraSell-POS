@@ -12,11 +12,11 @@ This plan covers POS-side changes and the paired release/BYO/Support behavior af
 
 ## 1. Environment identity and isolation
 
-- [ ] Record the Shop test project name, project ref, region and dashboard URL. Do not record passwords, API keys, JWTs, service-role keys, DB URLs or secrets.
+- [ ] Record the Shop test project name, project ref, region and dashboard URL in a private acceptance record stored outside this repository. Do not commit hosted project refs/URLs or record passwords, API keys, JWTs, service-role keys, DB URLs or secrets.
 - [ ] Confirm this is a disposable Shop project, separate from the Platform test project and every production/customer project. Platform and Shop must use separate Supabase projects.
 - [ ] Record the POS preview URL, deployment ID and exact deployed commit SHA. Confirm it was built from `fix/retrasell-production-parity`, not `main`.
 - [ ] Record the paired Platform preview URL and exact Platform deployed commit SHA. Confirm both previews are using the intended pair of PR branches.
-- [ ] Verify public POS build variables point to this Shop project: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON`, and `VITE_TURNSTILE_SITE_KEY`. Record variable names and masked/project-ref evidence only.
+- [ ] Verify public POS build variables point to this Shop project: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON`, and `VITE_TURNSTILE_SITE_KEY`. Record variable names and masked target evidence in this plan; keep actual URLs/refs only in the private acceptance record.
 - [ ] Confirm no service-role key, DB password, Platform Management token, bridge secret, Support grant or other privileged value is exposed in the browser bundle, source maps, local/session storage, URL, logs or network response.
 - [ ] Confirm Auth, CAPTCHA, email/owner invitation and redirect settings are intentionally configured for the test project. Do not weaken CAPTCHA or enable unrestricted public signup to make a test pass.
 - [ ] Confirm the Shop project has no production customer data. Use test identities and synthetic business data only.
@@ -38,7 +38,7 @@ The paired PR currently selects the immutable `support-v11` release. Its approve
 - [ ] Confirm the paired Platform active selector, approved release catalog, POS manifest and POS catalog agree on `support-v11`, its SHA, migration/function counts, support requirements and fresh-install approval.
 - [ ] Confirm the package source contains the expected 43 ordered migrations and 7 functions and matches the immutable approved fingerprint.
 - [ ] Confirm a deliberately wrong SHA, wrong Git remote, stale/incompatible Platform release or unsupported catalog entry is rejected before any write.
-- [ ] Review the exact migration/function plan and target project ref before applying anything. Confirm the CLI is linked to the disposable Shop project.
+- [ ] Review the exact migration/function plan and target project before applying anything. Explicitly link the CLI to the disposable Shop project and verify its ref against the private acceptance record and Dashboard. Never rely on a previously linked project or inherited CLI session.
 - [ ] Execute the approved BYO installation against the disposable Shop project using the documented owner-authorized flow. Do not use production credentials or Platform credentials.
 - [ ] Verify every expected migration version, function deployment, JWT setting, RLS policy, grant, extension and required backend capability after installation.
 - [ ] Verify the installer reports partial failure accurately and can safely resume/reconcile without duplicating completed migrations, functions, credentials or registration.
@@ -115,7 +115,7 @@ The PR's direct POS runtime changes are narrow compared with the Platform PR, bu
 
 ## 9. Defect handling and acceptance record
 
-For every failure record: test ID, date/time (Asia/Karachi), environment/project ref, deployed commit SHA, user role, exact steps, expected result, actual result, sanitized screenshot/log/network evidence, severity, defect/PR reference, fix commit and retest result. Never attach secrets or personal customer data.
+For every failure record: test ID, date/time (Asia/Karachi), environment label, exact project ref in the private untracked acceptance record, deployed commit SHA, user role, exact steps, expected result, actual result, sanitized screenshot/log/network evidence, severity, defect/PR reference, fix commit and retest result. Never commit hosted identifiers, secrets or personal customer data.
 
 | Test ID | Area | Status | Evidence / defect |
 |---|---|---|---|
