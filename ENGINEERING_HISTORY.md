@@ -2154,3 +2154,11 @@ The shared release runbook was compared byte-for-byte across both PR branches an
 - Updated the human acceptance plan to keep the exact disposable Shop project ref, dashboard URL and region in a private, untracked acceptance record outside the repository. The committed plan retains only the requirement to verify the selected target, its public configuration, and the Platform/Shop pairing.
 - The POS installer target remains operator-supplied through --project-ref and is cross-checked against the generated Platform pairing metadata, public Supabase URL/JWT, and the authenticated CLI account before writes. No fixed Shop project ref was added or removed in this change.
 - The inherited protected-project exclusion is intentionally unchanged pending a separate provenance and ownership review. No Shop runtime code, release artifact, migration, hosted project, secret, deployment, or production main branch was changed.
+
+
+## 2026-12-23 — Retire deleted historical Shop project exclusion
+
+- Removed the exact project-ref denylist from `scripts/byo-identity.mjs` after the owner confirmed that the former Orbito Shop project had been deleted. `validShopProject` now performs only the general Supabase project-ref format check; it no longer treats one historical hosted project as a permanent exception.
+- Preserved the actual installer safety checks: explicit `--project-ref`, Platform pairing metadata, public Supabase URL/JWT matching, authenticated CLI project visibility, and the Platform-versus-Shop project separation. This change does not grant provider write authority by itself and does not alter release-v11 protocol identifiers.
+- Updated the installer reliability regression to prove the formerly excluded but syntactically valid ref is accepted by preflight, while malformed IDs and cross-project/customer substitutions still fail before provider access. Updated the guided setup instructions to remove the obsolete block.
+- This is a targeted POS installer identity correction. No Platform code, database schema, migration, Edge Function, secret, hosted project, deployment, approved release fingerprint, or production `main` branch was changed.
