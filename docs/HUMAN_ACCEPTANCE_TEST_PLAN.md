@@ -1,6 +1,6 @@
 # RetraSell POS PR — Human Acceptance Test Plan
 
-**Status:** NOT STARTED — owner-operated hosted acceptance required  
+**Status:** IN PROGRESS — partial owner-operated hosted acceptance evidence recorded; remaining cases are still pending  
 **PR:** https://github.com/zaighaumrana/RetraSell-POS/pull/1  
 **Branch:** `fix/retrasell-production-parity`  
 **Reviewed baseline before this plan:** `36acc98f5f5e333929f59b685d582e3f3ba6d6ed`  
@@ -64,12 +64,13 @@ The paired PR currently selects the immutable `support-v11` release. Its approve
 
 Perform these checks with both PR preview deployments and both dedicated Supabase projects online.
 
-- [ ] Sign into the POS Shop as the test owner and confirm normal operational access.
+- [x] Sign into the managed POS Shop as the test owner and confirm normal operational access. Owner reports successful login on 2026-12-24; see `S-MANAGED-LOGIN` in the acceptance record below. This records the observed managed Shop session only, not the separate fresh-BYO login case.
 - [ ] Verify the Shop registers with the Platform using the exact test client ID, Shop project ref, source ID and RetraSell client binding.
 - [ ] Verify Platform can read the Shop's expected health/configuration and that Shop cannot read another client's data by changing client/project identifiers.
 - [ ] Verify the Platform Bridge uses separate call/source credentials and rejects missing, incorrect, revoked or mismatched credentials.
 - [ ] Verify bridge health, configuration, enabled modules and onboarding status synchronize in both directions where intended.
 - [ ] Verify billing/usage reporting reaches the correct Platform client and is not duplicated on retry.
+- [x] **Observed subset, 2026-12-24:** Owner completed the managed Shop's first sale and reports that its event appeared in the Platform billing event log. This confirms the reported sale-event delivery path for this transaction only. It does not yet prove billing usage was applied/reconciled, attributed to the correct client in the billing ledger, or deduplicated on retry. See `S-FIRST-SALE` and `S-BILL-EVENT` below.
 - [ ] Verify a Shop timeout/reload does not duplicate a paper resupply request. Confirm the RetraSell retry key is scoped to the authenticated actor and is cleared only after the exact request is authoritatively acknowledged.
 - [ ] Verify Platform and Shop remain separate security boundaries: no direct browser privilege, no cross-tenant reads, and no exposure of service credentials.
 
@@ -105,6 +106,7 @@ The PR's direct POS runtime changes are narrow compared with the Platform PR, bu
 
 - [ ] Sign in as the test Shop owner with real CAPTCHA.
 - [ ] Navigate the primary POS workflows in scope for the created test Shop: dashboard, retail/sales, inventory, repairs, technicians and enabled modules. Confirm data is persisted and reappears after refresh.
+- [x] **Observed subset, 2026-12-24:** Owner completed the managed Shop's first sale. This is a successful human smoke test of the sale workflow; the wider module walkthrough, persistence-after-refresh and retry/idempotency checks remain pending.
 - [ ] Exercise one representative create/update/read workflow in each enabled module. Do not use real customer or financial data.
 - [ ] Verify module entitlements and disabled-module behavior agree with Platform configuration.
 - [ ] Verify the Shop remains usable after a hard refresh, new tab, sign-out/sign-in and normal browser navigation.
@@ -124,10 +126,18 @@ The former deleted project's reference may appear in regression fixtures, but it
 
 ## 9. Defect handling and acceptance record
 
+### Dated owner acceptance update — 2026-12-24
+
+The owner completed a real login to the managed Shop and its first POS sale. The owner also observed the corresponding sale event logged in the Platform for billing. This is recorded as human acceptance evidence, not as a blanket pass of the full hosted test plan. The Shop and Platform request logs available during review showed successful HTTP responses for the relevant login/bridge/provisioning endpoints; those transport responses are supporting evidence and do not establish billing-ledger reconciliation. No sale amount, customer details, credentials or secret values are recorded here.
+
+
 For every failure record: test ID, date/time (Asia/Karachi), environment label, exact project ref in the private untracked acceptance record, deployed commit SHA, user role, exact steps, expected result, actual result, sanitized screenshot/log/network evidence, severity, defect/PR reference, fix commit and retest result. Never commit hosted identifiers, secrets or personal customer data.
 
 | Test ID | Area | Status | Evidence / defect |
 |---|---|---|---|
+| S-MANAGED-LOGIN | Managed Shop owner login | PASS (owner-reported) | 2026-12-24: owner successfully logged into managed Shop project `lxrwjblmrxrbxkssdgyg`. Hosted project ref is retained here because it is already part of this project’s private acceptance context; do not add credentials or secrets. |
+| S-FIRST-SALE | First managed Shop POS sale | PASS (owner-reported) | 2026-12-24: owner completed the Shop's first sale. This is a human-observed successful sale workflow, not a full POS module/persistence/idempotency walkthrough. |
+| S-BILL-EVENT | Shop sale event delivery to Platform billing | PARTIAL (owner-reported) | 2026-12-24: owner reports the first-sale event was logged in the Platform for billing. Platform and Shop endpoint logs also show successful HTTP 200 responses for relevant function calls around 00:54–00:56 UTC. Billing-ledger application/reconciliation, correct-client attribution and retry deduplication have not been verified. |
 | S-ENV | Environment isolation and preview identity | NOT STARTED | |
 | S-BUILD | Build, branding, config and real Auth/CAPTCHA | NOT STARTED | |
 | S-REL | support-v11 manifest/fingerprint and fresh BYO install | NOT STARTED | |
