@@ -38,10 +38,10 @@ return artifact;
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const support=process.argv.includes('--support');
- const output=resolve(process.argv.slice(2).find(arg=>arg!=='--support') || (support?'../orbito/supabase/releases/shop-release-support-v2.json':'../orbito/supabase/functions/_shared/shop-release.json'));
- if(support && output===resolve('../orbito/supabase/functions/_shared/shop-release.json'))throw Error('Support release must be staged separately until explicitly approved.');
+ const output=resolve(process.argv.slice(2).find(arg=>arg!=='--support') || (support?'../RetraSell/supabase/releases/shop-release-support-v2.json':'../RetraSell/supabase/functions/_shared/shop-release.json'));
+ if(support && output===resolve('../RetraSell/supabase/functions/_shared/shop-release.json'))throw Error('Support release must be staged separately until explicitly approved.');
  if(output.endsWith('shop-release-support-v1.json'))throw Error('The reviewed Support v1 candidate is immutable. Build a new version.');
- if(output===resolve(root,'../orbito/supabase/functions/_shared/shop-release.json')&&existsSync(output))throw Error('The accepted release is frozen. Write a new versioned artifact for owner review.');
+ if(output===resolve(root,'../RetraSell/supabase/functions/_shared/shop-release.json')&&existsSync(output))throw Error('The accepted release is frozen. Write a new versioned artifact for owner review.');
  const artifact=buildRelease(root,{support});
  if(existsSync(output)&&JSON.parse(readFileSync(output,'utf8')).sha256!==artifact.sha256)throw Error('Existing release fingerprint differs. Choose a new versioned artifact path; pinned packages are immutable.');
  mkdirSync(dirname(output),{recursive:true});writeFileSync(output,JSON.stringify(artifact)+'\n');

@@ -1,16 +1,16 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {readFileSync,mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {resolve,join} from 'node:path';
-import {customerReleasePreflight,pairedReleasePreflight} from '../scripts/release-preflight.mjs';
+import {customerReleasePreflight,pairedReleasePreflight,isRetraSellShopRemote} from '../scripts/release-preflight.mjs';
 import {nativeCliCandidates,findNativeCli} from '../scripts/setup-byo.mjs';
 import {inspectBackend} from '../scripts/inspect-backend.mjs';
 import {upgradeBackend} from '../scripts/upgrade-backend.mjs';
-const root=resolve(import.meta.dirname,'..'),platform=resolve(root,'../orbito');
+const root=resolve(import.meta.dirname,'..'),platform=resolve(root,'../RetraSell');
 const manifest=JSON.parse(readFileSync(join(root,'scripts/byo-release-manifest.json')));
 const help='--linked --project-ref --file --output-format --use-api --env-file';
 test('customer integrity needs no Platform input; one correct and one stale paired preflight',()=>{
- const result=customerReleasePreflight(root,manifest.sha256);assert.equal(result.release.migrations.length,40);assert.equal(result.release.functions.length,7);assert.equal(result.release.sha256,'af64c402ff72fb4ef4d72b892786c53a000d45ecb4045c4f9a7e89db51cf5dd4');
+ const result=customerReleasePreflight(root,manifest.sha256);assert.equal(result.release.migrations.length,43);assert.equal(result.release.functions.length,7);assert.equal(result.release.sha256,'caa5a5d5af74fd97fee263330582fe5eefc5a5a35f4b66252cf736eb018b1e5c');
  assert.equal(pairedReleasePreflight(root,platform).sha256,manifest.sha256);
- assert.throws(()=>customerReleasePreflight(root,'0'.repeat(64)),/wrong or unapproved Shop checkout/);
+ assert.throws(()=>customerReleasePreflight(root,'0'.repeat(64)),/wrong or unapproved RetraSell-POS checkout/);
  const temp=mkdtempSync(join(tmpdir(),'retrasell-stale-pair-'));
  try{
   const releases=join(temp,'supabase/releases');mkdirSync(releases,{recursive:true});
@@ -18,8 +18,12 @@ test('customer integrity needs no Platform input; one correct and one stale pair
   writeFileSync(join(releases,'active-shop-release.json'),JSON.stringify({release_id:'support-v6',sha256:old.sha256}));
   // Only selector/inventory is needed to exercise the known-incompatible early stop.
   writeFileSync(join(releases,'shop-release-support-v6.json'),JSON.stringify({sha256:old.sha256,migrations:old.migrations.map(({version,name})=>({version,name}))}));
-  assert.throws(()=>pairedReleasePreflight(root,temp),error=>/incompatible release workspaces/.test(error.message)&&/40 source migrations/.test(error.message)&&/38 packaged migrations/.test(error.message)&&/RETRASELL_PLATFORM_SOURCE/.test(error.message));
+  assert.throws(()=>pairedReleasePreflight(root,temp),error=>/incompatible release workspaces/.test(error.message)&&/43 source migrations/.test(error.message)&&/38 packaged migrations/.test(error.message)&&/RETRASELL_PLATFORM_SOURCE/.test(error.message));
  }finally{rmSync(temp,{recursive:true,force:true});}
+});
+test('customer preflight accepts only the production RetraSell-POS origin',()=>{
+ for(const remote of ['https://github.com/zaighaumrana/RetraSell-POS.git','git@github.com:zaighaumrana/RetraSell-POS.git','ssh://git@github.com/zaighaumrana/RetraSell-POS.git'])assert.equal(isRetraSellShopRemote(remote),true);
+ for(const remote of ['https://github.com/zaighaumrana/Orbitoshopv2-v1.git','https://github.com/zaighaumrana/RetraSell.git','https://github.com/other/RetraSell-POS.git',''])assert.equal(isRetraSellShopRemote(remote),false);
 });
 test('native PATH discovery selects a compatible executable and keeps explicit override support',()=>{
  const temp=mkdtempSync(join(tmpdir(),'retrasell-native-path-'));

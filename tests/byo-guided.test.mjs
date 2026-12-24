@@ -7,7 +7,7 @@ import {setupByo,guardedInvoke,checkedCli,nativeCliCandidates,outsideRepos} from
 import {runByoRelease} from '../scripts/byo-support-release.mjs';
 import {buildRelease} from '../scripts/build-platform-release.mjs';
 import {paperHistory} from '../src/admin/pages/paper-history.js';
-const ref='abcdefghijklmnopqrst',pairing=`# orbito-project-ref: ${ref}\n# orbito-client-id: 42\nPLATFORM_BRIDGE_CALL_SECRET=${'a'.repeat(64)}\nPLATFORM_BRIDGE_SOURCE_SECRET=${'b'.repeat(64)}\nPLATFORM_BRIDGE_ENDPOINT=https://qrstabcdefghijklmnop.supabase.co/functions/v1/platform-bridge\n`;
+const ref='abcdefghijklmnopqrst',pairing=`# retrasell-project-ref: ${ref}\n# retrasell-client-id: 42\nPLATFORM_BRIDGE_CALL_SECRET=${'a'.repeat(64)}\nPLATFORM_BRIDGE_SOURCE_SECRET=${'b'.repeat(64)}\nPLATFORM_BRIDGE_ENDPOINT=https://qrstabcdefghijklmnop.supabase.co/functions/v1/platform-bridge\n`;
 const fixture=()=>{const dir=mkdtempSync(join(tmpdir(),'retrasell-guided-test-')),pair=join(dir,'pair.env'),runtime=join(dir,'runtime.env'),journal=join(dir,'journal.json'),publicFile=join(dir,'public.json');writeFileSync(pair,pairing);writeFileSync(runtime,'TURNSTILE_SECRET=synthetic-private\n');writeFileSync(publicFile,JSON.stringify({VITE_SUPABASE_URL:`https://${ref}.supabase.co`,VITE_SUPABASE_ANON:'x.'+Buffer.from(JSON.stringify({role:'anon',ref,exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.x',VITE_TURNSTILE_SITE_KEY:'synthetic-site'}));return{dir,pair,runtime,journal,publicFile,args:['--client-id','42','--project-ref',ref,'--journal',journal,'--pairing-file',pair,'--runtime-file',runtime,'--public-config',publicFile,'--mode','fresh','--cli',join(dir,'supabase.exe')]};};
 const cli=(_exe,argv)=>argv[0]==='--version'?'2.120.0':argv.includes('--help')?'--linked --project-ref --file --output-format --use-api --env-file':'[]';
 test('CLI capability discovery includes arbitrary npm cache directories without shell wrappers',()=>{
@@ -41,7 +41,7 @@ test('real BYO planner uses owner-tested exact query flags and rejects malformed
  }finally{rmSync(f.dir,{recursive:true,force:true});}
 });
 test('guided authorized installation advances through observed owner/onboarding waits, stable automatic Support target, and explicit owner acceptance',async()=>{
- const f=fixture(),calls=[];let observed={owner_account:'missing',onboarded:false,platform_client_id:42,client_binding:'orbito-client-42',source_id:'98000000-0000-4000-8000-000000000001'};
+ const f=fixture(),calls=[];let observed={owner_account:'missing',onboarded:false,platform_client_id:42,client_binding:'retrasell-client-42',source_id:'98000000-0000-4000-8000-000000000001'};
  const release=buildRelease(undefined,{support:true});
  const deps={invoke:cli,report:()=>{},ask:async q=>q.startsWith('To authorize')?`INSTALL ${ref}`:q.startsWith('After Platform')?'99000000-0000-4000-8000-000000000002':q.startsWith('Type ACCEPT')?`ACCEPT ${ref}`:'',run:async args=>{calls.push(args);return args[args.indexOf('--phase')+1]==='status'?observed:undefined;}};
  try{

@@ -1,4 +1,17 @@
-> Historical manual setup record. For supported fresh BYO provisioning use [BYO_GUIDED_SETUP.md](BYO_GUIDED_SETUP.md), the in-app fresh BYO wizard and the approved release preflight. The dated branch/manual deployment steps below are not current customer instructions; use reviewed development or an explicitly approved immutable source revision.
+> Historical manual setup record. For supported fresh BYO provisioning use [BYO_GUIDED_SETUP.md](BYO_GUIDED_SETUP.md), the in-app fresh BYO wizard and the approved release preflight. The dated branch/manual deployment steps below are not current customer instructions.
+>
+> **Current repository and release status — 22 December 2026:** the Shop repository is
+> `zaighaumrana/RetraSell-POS`, with `main` as its sole production branch; the
+> Platform sibling is `zaighaumrana/RetraSell`. The approved fresh release is
+> support-v11 (43 migrations, seven functions, 13 requirements; SHA-256
+> `caa5a5d5af74fd97fee263330582fe5eefc5a5a35f4b66252cf736eb018b1e5c`). Use the
+> current BYO guide above, not the historical branch/manual sequence below. Current
+> installer pairing metadata uses the RetraSell keys `retrasell-project-ref` and
+> `retrasell-client-id`, and the installer validates `retrasell-client-*` bindings.
+> The support-v11 packaged runtime still exposes its fingerprinted predecessor
+> onboarding protocol and role identifiers; those are release-artifact contracts,
+> not the current pairing-file format. Any runtime rename requires a coordinated
+> successor package, migration, manifest/fingerprint and Platform catalog update.
 
 # Legacy cross-account BYO Shop setup reference
 
@@ -9,7 +22,7 @@ Numerical Client 1 is no longer an exclusion; the historical protected project
 remains excluded by exact project identity. Do not follow this legacy sequence
 to install or reset the new Client 1.
 
-**Current staged Support release (2026-10-19):** use
+**Historical staged Support release checkpoint (2026-10-19):** use
 [SUPPORT_AUTOMATION.md](SUPPORT_AUTOMATION.md) and
 `scripts/byo-support-release.mjs` for full/additive migrations plus functions and
 the customer-local enrollment/hash handoff. The original `byo-setup.mjs` below
@@ -23,7 +36,7 @@ This procedure targets a **new blank Shop**, not Client 1 (`kxmovywgshyltwusghhj
 ## The three inputs
 
 1. The new Shop's 20-letter project ref, with authorised access to that project.
-2. `orbito-shop-pairing.env`, downloaded from that client's Platform setup guide.
+2. `retrasell-shop-pairing.env`, downloaded from that client's Platform setup guide.
 3. A private `shop-runtime.env` containing the Shop's **server-side** `TURNSTILE_SECRET`.
 
 Keep both files outside Git repositories (for example, your Downloads/private setup folder). Do not paste their contents into chat, issue trackers, Platform, terminal history or screenshots. Pairing contains two distinct opaque bridge credentials and the Platform bridge endpoint. It contains no Shop service key, DB password, customer Supabase password, secret API key or customer PAT. The local operator's CLI authentication stays local.
@@ -58,14 +71,14 @@ Platform's browser uses `VITE_PLATFORM_URL`, `VITE_PLATFORM_ANON`, and **`VITE_T
 9. Validate local branch, file names/target metadata, permitted settings, CLI flags and account visibility without hosted writes:
 
 ```powershell
-npm run byo:setup -- --project-ref NEW_SHOP_REF --pairing-file "$env:USERPROFILE\Downloads\orbito-shop-pairing.env" --runtime-file "$env:USERPROFILE\Downloads\shop-runtime.env"
+npm run byo:setup -- --project-ref NEW_SHOP_REF --pairing-file "$env:USERPROFILE\Downloads\retrasell-shop-pairing.env" --runtime-file "$env:USERPROFILE\Downloads\shop-runtime.env"
 ```
 
 10. After the approved full migration release, install/deploy/verify using the same inputs:
 
 ```powershell
-npm run byo:setup -- --project-ref NEW_SHOP_REF --pairing-file "$env:USERPROFILE\Downloads\orbito-shop-pairing.env" --runtime-file "$env:USERPROFILE\Downloads\shop-runtime.env" --apply --remove-pairing
-Test-Path "$env:USERPROFILE\Downloads\orbito-shop-pairing.env"
+npm run byo:setup -- --project-ref NEW_SHOP_REF --pairing-file "$env:USERPROFILE\Downloads\retrasell-shop-pairing.env" --runtime-file "$env:USERPROFILE\Downloads\shop-runtime.env" --apply --remove-pairing
+Test-Path "$env:USERPROFILE\Downloads\retrasell-shop-pairing.env"
 ```
 
 The final command must return **False** after successful removal. On other operating systems, supply their absolute local paths. The tool installs application runtime and pairing separately, deploys exactly `login`, `account-admin`, `verify-pin`, `password-reset-request`, `public-track`, `platform-bridge` using server-side API bundling, and calls the protected runtime preflight. It suppresses raw CLI output, prints named progress/check failures, retains the pairing file on failure, and deletes it only after success when explicitly requested. Removal is a filesystem unlink, not forensic erasure; remove additional browser downloads/backups and delete the private runtime file when no longer needed. Existing Supabase function JWT settings are preserved: only the opaque-credential bridge disables gateway JWT. [CLI deployment and secret flags](https://supabase.com/docs/reference/cli/supabase-functions-deploy).

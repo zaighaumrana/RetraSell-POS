@@ -15,9 +15,10 @@ test('legitimate fresh Client 1 and later IDs reach explicit authorization after
  for(const id of ['1','2','42']){const f=fixture(id);try{const j=await setupByo(f.args,f.deps);assert.equal(j.client,id);assert.equal(j.state,'Ready for installation');assert.equal(f.calls.length,1);assert.ok(!f.calls[0].includes('--apply'));assert.match(f.reports.join('\n'),/no installation writes authorized/);validateInputs(ref,parse(pairing(id)),{values:{TURNSTILE_SECRET:'synthetic-private'}});}finally{rmSync(f.dir,{recursive:true,force:true})}}
  assert.equal(validateConfig({platform_ref:platform,project_ref:ref,client_id:1,source_id:'98000000-0000-4000-8000-000000000001',request_id:'99000000-0000-4000-8000-000000000001',client_binding:'orbito-client-1',pairing_mode:'byo',scopes:['ticket:create']}).client_id,1);
 });
-test('historical project, malformed IDs and cross-project/customer substitutions fail before provider access',async()=>{
+test('valid Shop project refs remain eligible while malformed IDs and cross-project/customer substitutions fail before provider access',async()=>{
  for(const id of ['', '0','-1','01','1.2','abc','2147483648'])assert.throws(()=>validateInputs(ref,parse(pairing(id)),{values:{TURNSTILE_SECRET:'synthetic-private'}}));
- assert.throws(()=>validateInputs('kxmovywgshyltwusghhj',parse(pairing('1','kxmovywgshyltwusghhj')),{values:{TURNSTILE_SECRET:'synthetic-private'}}));
+ const retiredProjectRef='kxmovywgshyltwusghhj';
+ assert.doesNotThrow(()=>validateInputs(retiredProjectRef,parse(pairing('1',retiredProjectRef)),{values:{TURNSTILE_SECRET:'synthetic-private'}}));
  const f=fixture();try{writeFileSync(f.pair,pairing('2'));await assert.rejects(()=>setupByo(f.args,f.deps),e=>e.diagnostic.category==='identity'&&e.diagnostic.provider_writes==='none');assert.equal(f.calls.length,0);assert.equal(existsSync(f.journal),false)}finally{rmSync(f.dir,{recursive:true,force:true})}
 });
 test('missing inputs before journal, invalid mode/public JWT and original journal target conflicts have fixed actionable categories without raw private data',async()=>{

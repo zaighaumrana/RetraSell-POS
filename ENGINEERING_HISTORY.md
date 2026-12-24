@@ -2038,3 +2038,127 @@ Data-only addition; no code path reads this file at request time. Confirmed via 
 None. No capability, migration, or availability changes for any shop.
 ### Git
 `development` at `bff63c451ea11950b2dd7d17ccb7cbe73d742cc1`, confirmed matching `origin/development` and independently reproduced from a fresh GitHub clone.
+
+
+## 2026-12-22 — Align RetraSell POS production parity and release catalog
+Branch: `fix/retrasell-production-parity`; base `main`.
+
+### Purpose
+Move the Shop-side parity workflow and release metadata to the new RetraSell production repository pair, and reconcile the support-v11 promotion state with Platform.
+
+### Changed
+Updated the Shop CI workflow to run for PRs/pushes targeting `main`, check out `zaighaumrana/RetraSell` at an immutable peer commit, and execute the shared release-parity validator from the `RetraSell` checkout. Updated the local parity script's default Platform path, Shop repository instructions, and the byte-identical shared release runbook. Reconciled all 11 Shop release-catalog entries with the Platform catalog: support-v11 is now `approved-shared` and the sole fresh-install release; support-v10 is no longer the fresh selector; historical successor pointers now match Platform.
+
+### Decisions and compatibility
+The `Orbito Support` role, `orbito-client-*` bindings, onboarding wire keys/protocols, Platform Vault/scheduler names, old browser-storage migration fallbacks, migration identity sentinels, release IDs/fingerprints, and `orbito-managed-release-v1` package contract remain unchanged. The support-v11 package SHA and its migration/function manifests were preserved.
+
+**Subsequent implementation clarification — 2026-12-22:** the installer/pairing work recorded later in this history supersedes the `orbito-client-*` statement above for newly generated pairing metadata and current Shop binding values. Current pairing metadata is `retrasell-project-ref` / `retrasell-client-id`, and the current installer verifies `retrasell-client-*`. The support-v11 packaged runtime protocol, `Orbito Support` role, and other fingerprinted release inputs remain unchanged until a coordinated successor release. The earlier paragraph is retained as a dated decision snapshot, not current installer guidance.
+
+### Validation
+Read-only comparison found 13 metadata mismatches across the 11 paired catalog entries before correction. After correction, all Platform/Shop catalog metadata fields match. The Shop manifest already pointed to support-v11 with `approved-shared`; the `20261108120000_register_shifts.sql` source matches the packaged SQL byte-for-byte. CI is pending the paired PR run.
+
+### Deployment / DB impact
+GitHub source only. No hosted Supabase migration, database, Edge Function, customer project, or frontend deployment was changed.
+
+### Deferred / deliberately unchanged
+Hosted database state, customer upgrade acceptance, and production deployment remain separate owner-gated work. No immutable release artifact or historical migration was regenerated.
+
+### Git
+Changes are on `fix/retrasell-production-parity`, intended for a Draft PR to `main`. No merge or deployment was authorized.
+
+
+### Paired CI pin alignment follow-up — 2026-12-22
+The Shop workflow pins the Platform peer to `060192999f52aeba526d64dd976e34d72859b25d`, which contains the strengthened cross-catalog parity validator. The Platform workflow pins the Shop peer to this PR's reviewed source commit `99353b917b1bc289ad0321bdf0f9d1a9b1b6b251`. The shared runbook now records both exact immutable peer pins. Both PRs remain unmerged; verify pin reachability and rerun both workflows after the intended merge order.
+
+
+### Paired CI access result — 2026-12-22
+GitHub Actions run `50956519872` attempted the updated Shop workflow against the reviewed RetraSell Platform commit but stopped during the private peer checkout with GitHub's `Repository not found` response. The parity validator did not execute. Configure `RETRASELL_RELEASE_READ_TOKEN` in this repository with Contents read access to both private production repositories, then rerun the failed workflow. This is an access/configuration blocker, not a parity pass or a source-code test failure.
+
+### Customer BYO support-v11 alignment — 2026-12-22
+The customer release preflight now recognizes only the production `zaighaumrana/RetraSell-POS` origin (HTTPS, SSH and SCP-style Git remotes), and its recovery text refers to the approved `main` source or an explicitly approved immutable commit. Paired preflight guidance now refers to a reviewed compatible RetraSell Platform checkout rather than the retired development-source workflow. The BYO regression test now checks support-v11's exact 43-migration / 7-function package SHA and uses the sibling `../RetraSell` checkout. It also tests accepted and rejected Git remote identities.
+
+The POS parity workflow now runs `node --test tests/byo-upgrade-preflight.test.mjs` before the paired release-catalog validator. Current BYO and existing-Shop guidance now identifies support-v11 as the approved fresh release. Historical v8/v10 procedures and evidence were retained and explicitly labelled historical; their full technical bodies were not shortened or rewritten. The historical v10 feature report remains intact with a current-release notice.
+
+### Validation
+GitHub Actions run `50960874004` passed on the code/workflow head `2c26665584a26ceb687df29d7db3c5692cc42ec3`: the new customer BYO and paired preflight regression test passed, followed by the paired support-v11 release-parity validator. The current PR head adds only documentation and engineering-history updates after that successful code run; no executable code or workflow changed after the successful test. The earlier parity-only run `50960752857` also passed. No hosted Supabase migration, customer project, Edge Function, frontend deployment, or production-branch change was performed.
+The same documentation-only follow-up added current support-v11/main-branch notices to the archival BYO_SETUP, support-v9 icon-preferences, and support-v9 source-approval records. Their original historical instructions, release fingerprints and evidence remain intact; the legacy manual BYO sequence is explicitly superseded by BYO_GUIDED_SETUP.
+
+
+## 2026-12-22 — Correct RetraSell POS package identity and paired checkout paths
+Branch: `fix/retrasell-production-parity`; PR #1 targets `main`.
+
+### Purpose
+Complete the POS-side repository/package identity corrections identified in the final sweep and align local BYO instructions with the RetraSell production repository pair.
+
+### Changed
+Renamed the npm package from `orbitoshopv2` to `retrasell-pos` in both `package.json` and the root package entry in `package-lock.json`. Corrected the POS Support test's Platform sibling path to `../../RetraSell/`. Updated the Platform BYO customer-upgrade scripts, rendered guide and regression expectations to use the RetraSell POS checkout, its `main` branch and the `RetraSell-POS` controlled-upgrade URL. Updated the POS BYO CLI's sibling Platform checkout path and pairing metadata parser to the RetraSell namespaced metadata keys. Updated the POS resupply retry-storage key to the RetraSell namespace. The POS working-rules document retains its original detailed engineering and Managed/BYO parity content; its inherited compatibility section now describes coordinated RetraSell naming rather than requiring old-product identifiers.
+
+### Decisions
+No old product/repository identity is a customer compatibility requirement for these development repositories. However, Edge Function and migration files included in the approved support-v11 package must be changed only together with a rebuilt successor package, updated manifest/fingerprint and matching Platform release catalog. A partial rename inside those packaged files would make the existing immutable release fingerprint false. Their coordinated backend contract rename is therefore explicitly deferred to the successor release work, not retained as a permanent compatibility obligation.
+
+### Validation
+Static review confirms package and lockfile names agree, old sibling checkout paths are removed from the changed tests, and the active Platform BYO guide uses POS `main`. The package-impacting support-v11 Edge Function files were restored unchanged after identifying that they are fingerprinted release inputs. Full POS Support regression, package installation/build, and paired release parity are pending current-head CI; this entry does not claim those checks passed.
+
+### Deployment / DB impact
+Source-only changes. No POS Supabase migration, customer project, hosted function, frontend deployment, or production database was modified.
+
+### Deferred / deliberately unchanged
+A coordinated successor POS backend release is required to rename the runtime preflight contract, support role/handoff protocol and Auth bootstrap metadata end-to-end. It must include any required forward migration, rebuilt release artifact, POS manifest, Platform catalog and immutable CI peer pins. No old product compatibility obligation is being asserted.
+
+### Git
+Changes are on `fix/retrasell-production-parity`; PR #1 remains open and Draft against `main`. Production `main` was not modified. No merge or deployment was performed.
+
+
+### RetraSell POS installer and paired CI follow-up — 2026-12-22
+The full BYO installer `scripts/setup-byo.mjs` now excludes private setup files from the sibling `../RetraSell` checkout and verifies `retrasell-client-*` bindings, matching the Platform pairing metadata and new Platform forward migration. The lower-level BYO helper parses the RetraSell pairing metadata while the currently packaged support-v11 runtime contract remains unchanged pending a complete successor release. Updated the POS controlled-upgrade history note to avoid treating predecessor project naming or its former branch as current instructions. The Platform workflow now pins this PR's reviewed source commit `fb9d0e701648b2b05e3b525ff47b7b874f1696bf`; the POS workflow pins the reviewed Platform PR commit `64bd68c97b510d786c9898f084f5e762154e653f`. Both shared release runbooks were updated identically with these immutable pins. POS CI run 50967258475 passed on the prior current code head; a fresh paired run is pending after the pin and runbook updates. No POS release package inputs were changed after restoring the support-v11 packaged Edge Function files, so the approved support-v11 fingerprint remains valid. No hosted database or deployment was changed.
+
+
+### Final POS package, regression and dependency-hardening pass — 2026-12-22
+Corrected the remaining POS Support test's Platform sibling path to `../../RetraSell/`. POS CI now installs dependencies, builds the production bundle with synthetic public configuration, runs the complete BYO and Support regression suites, checks release parity, and reports dependency audit findings. Upgraded Vite to 8.4.5 and regenerated the POS lockfile; the previous critical Vite advisory is cleared and npm audit now reports zero vulnerabilities. The npm package and lockfile root identity remain `retrasell-pos`. Current run 50970342495 passed the POS install/build, BYO/Support tests, and paired release-parity check. The full installer and lower-level BYO helper use the RetraSell Platform sibling and `retrasell-client-*` pairing metadata. The support-v11 packaged runtime/handoff identifiers remain fingerprinted release inputs and are not being renamed in-place; their product-identity replacement is sequenced as a successor release, not preserved as a predecessor-product compatibility requirement. No hosted Supabase migration or deployment was performed.
+
+## 2026-12-22: Final obsolete repository identity sweep
+
+Final obsolete-identity sweep: corrected the Platform release builder's default sibling checkout/output paths from the obsolete `../orbito/` checkout to `../RetraSell/`. Marked the older OrbitoShop `PROJECT_STATUS.md` as a historical snapshot rather than current RetraSell Shop status. Kept the old repository name in a negative BYO remote test because rejecting that retired origin is an intentional regression guard. The serialized `orbito-managed-release-v1` release contract and `Orbito Support` legacy role checks remain compatibility-sensitive and were not renamed without a coordinated cross-repository contract migration.
+
+## 2026-12-22 — Documentation preservation and history audit
+
+### Main-to-PR comparison
+Recompared all documentation paths changed by POS PR #1 against `main`, including `AGENTS.md`, every changed `docs/*` file, and `ENGINEERING_HISTORY.md`. No original documentation file was deleted or shortened by line count. `AGENTS.md` is 357 lines versus 354 on `main`. All edited upgrade and support guides are equal in length or longer: BYO Guided Setup 224 versus 220; BYO Setup 97 versus 88; Controlled Backend Upgrades 297 versus 285; Existing-shop upgrade 41 versus 35; Icon Settings 38 versus 29; Inventory Retirement 55 versus 45; POS Candidate Upgrade Guide 58 versus 41; Support v9 Source Approval 28 versus 20. `PROJECT_STATUS.md` is retained and explicitly marked as a historical OrbitoShop snapshot. The shared `docs/BACKEND_RELEASE_RUNBOOK.md` is byte-identical to the Platform PR version.
+
+### Rule changes and justified removals
+The working rules replace the old `orbito`/`Orbitoshopv2-v1` repository paths and former development-branch assumptions with the current RetraSell Platform/POS repositories and `main` PR policy. The old product's support role, runtime/handoff identifiers and support-v11 fingerprinted files were not removed or rewritten in place. The approved support-v11 package is immutable release input; renaming those contracts requires a successor package, updated migration/manifest/fingerprint/catalog, and coordinated Platform/POS changes. The old repository name remains in a negative BYO remote test because rejecting that retired origin is intentional. Historical status and release evidence remain in the original documents with current-status notices, rather than being deleted or rewritten as if the old events never happened.
+
+### Corrections covered by this history
+This entry records the final sweep corrections to the Platform release builder's sibling checkout path, the `PROJECT_STATUS.md` historical-status notice and its current guidance reference, and the earlier final-sweep test and documentation path corrections. The POS README was not changed in this PR; current operating guidance is in `AGENTS.md` and the current release documentation.
+
+### Validation and impact
+The shared release runbook was compared byte-for-byte across both PR branches and matches. No `main` branch was changed. No hosted database, customer project, migration, function, or frontend deployment was changed by this documentation audit.
+
+
+## 2026-12-23 — Cross-repository naming and immutable-contract policy
+
+- Clarified the current identity rule in `AGENTS.md`: all newly introduced RetraSell identifiers use RetraSell naming, while identifiers embedded in already-approved, fingerprinted releases remain unchanged until a coordinated successor release is prepared.
+- Explicitly documented the support-v11 runtime protocol and role identifiers as intentional compatibility exceptions, not current product branding. A future rename requires tracing and updating Platform and POS readers/writers, migrations, policies, functions, UI, tests, release manifests/catalogs, approval records, fingerprints, CI pins, and setup instructions together.
+- Prohibited manual edits to approved artifacts or fingerprint changes made solely to cosmetically remove predecessor names. A successor must be regenerated, independently verified, and promoted through the shared backend release runbook.
+- This is an instruction/documentation clarification only. No runtime code, database migration, approved release artifact, secret, hosted project, or production `main` branch was changed.
+
+
+## 2026-12-23 — BYO pairing filename alignment
+
+- Corrected the retained manual BYO reference in `docs/BYO_SETUP.md` to use the current Platform-generated `retrasell-shop-pairing.env` filename in its input description, validation command, apply command, and cleanup check. The current guided setup already used that filename; the old `orbito-shop-pairing.env` spelling was a stale cross-repository reference.
+- This does not change the pairing file's contents, secrets, metadata keys, CLI behavior, or the historical status of the manual procedure. No runtime code, release artifact, migration, hosted project, or production `main` branch was changed.
+
+
+## 2026-12-23 — Environment-neutral Shop acceptance records
+
+- Updated the human acceptance plan to keep the exact disposable Shop project ref, dashboard URL and region in a private, untracked acceptance record outside the repository. The committed plan retains only the requirement to verify the selected target, its public configuration, and the Platform/Shop pairing.
+- The POS installer target remains operator-supplied through --project-ref and is cross-checked against the generated Platform pairing metadata, public Supabase URL/JWT, and the authenticated CLI account before writes. No fixed Shop project ref was added or removed in this change.
+- The inherited protected-project exclusion is intentionally unchanged pending a separate provenance and ownership review. No Shop runtime code, release artifact, migration, hosted project, secret, deployment, or production main branch was changed.
+
+
+## 2026-12-23 — Retire deleted historical Shop project exclusion
+
+- Removed the exact project-ref denylist from `scripts/byo-identity.mjs` after the owner confirmed that the former Orbito Shop project had been deleted. `validShopProject` now performs only the general Supabase project-ref format check; it no longer treats one historical hosted project as a permanent exception.
+- Preserved the actual installer safety checks: explicit `--project-ref`, Platform pairing metadata, public Supabase URL/JWT matching, authenticated CLI project visibility, and the Platform-versus-Shop project separation. This change does not grant provider write authority by itself and does not alter release-v11 protocol identifiers.
+- Updated the installer reliability regression to prove the formerly excluded but syntactically valid ref is accepted by preflight, while malformed IDs and cross-project/customer substitutions still fail before provider access. Updated the guided setup instructions to remove the obsolete block.
+- This is a targeted POS installer identity correction. No Platform code, database schema, migration, Edge Function, secret, hosted project, deployment, approved release fingerprint, or production `main` branch was changed.

@@ -1,14 +1,31 @@
-## Current Platform integration status — 2026-11-02
+## Current RetraSell integration and release status — 2026-12-22
 
-Paired Platform PR #7 merged into `development` with merge commit `3b85d51ceaa287d306dbc9d5f14ba83734b70ff1`; its post-merge backend parity run succeeded, and the Platform feature branch was retired after verification. Shop PR #5 remains merged. Hosted acceptance remains **PENDING / UNTESTED**; this merge does not certify hosted scenarios or change Shop backend/provisioning behavior.
+The production repositories are `zaighaumrana/RetraSell` (Platform) and
+`zaighaumrana/RetraSell-POS` (Shop/POS). Their sole production branch is `main`;
+the paired identity/parity changes are being reviewed in Draft PR #1 in each
+repository, not merged. The Platform and Shop release catalogs contain the same
+11 releases and have zero metadata differences. **support-v11** is the sole
+approved fresh release (43 migrations, seven functions, 13 requirements; SHA-256
+`caa5a5d5af74fd97fee263330582fe5eefc5a5a35f4b66252cf736eb018b1e5c`). Support-v10
+remains supported for existing installations but is not approved for new ones.
+The Platform active selector and the Shop BYO manifest select v11. Managed
+provisioning consumes the committed Platform package; customer BYO preflight
+rebuilds from the customer's RetraSell-POS Shop source and does not require private
+Platform source. This source status does not certify a hosted customer installation
+or authorize a deployment, upgrade, merge or reset.
+
+Everything below this current checkpoint is retained historical release and
+activation evidence. Its former `development`-branch instructions, old repository
+names, v8/v9/v10 fingerprints and dated deployment status are not current
+operational instructions.
 
 ---
 
 # Support-v8 source approval and activation handoff — 30 October 2026
 
-> Current integration checkpoint — 31 October 2026: owner accepted the final Shop UI at bd925040a9d50bf1fed1f69b44c9b2ee9a3ae7a7 and authorized PR #5 to development with full history. Both Shop Pages production branches are now development. Use reviewed development source or an explicitly approved immutable revision after integration; the feature branch is being retired. The dated candidate/v8 source-only sections below are historical, including their former production-branch references, and are not current installation instructions. Approved immutable release is support-v10 (26885074b7035280985f5f33c42b395541fccbffe3fde94ed589969fd913b305); use INVENTORY_RETIREMENT_UPGRADE.md and the established Managed/BYO routes. Final merge/deployment/retirement verification is recorded externally in pos overhaul/repair-brand-alignment-2026-10-31. Platform source and customer backends are unchanged by this integration.
+> Historical integration checkpoint — 31 October 2026 (superseded by the current status above): the owner accepted the Shop UI at bd925040a9d50bf1fed1f69b44c9b2ee9a3ae7a7 and authorized PR #5 to development. The branch and support-v10 references below record that dated state only. The production-branch policy is now main, and support-v11 is the approved fresh release. The original merge/deployment evidence remains historical and is not an instruction to use development or v10.
 
-Owner-authorized hosted acceptance rollout; independent final release acceptance is pending. The original NOT READY audit and pending frontend delta review remain historical evidence. Both PRs stay Draft/Open to development.
+Historical 30 October 2026 acceptance note: the original NOT READY audit and pending frontend delta review remain preserved as evidence. The current paired identity/parity PRs are Draft/Open against main; this historical note does not describe their current merge state.
 
 Approved source: support-v8; SHA-256 af64c402ff72fb4ef4d72b892786c53a000d45ecb4045c4f9a7e89db51cf5dd4; Shop backend source 5a9fca79ee24d6902cbdbcbfe5a0759454025e04; 40 Shop migrations / 7 functions / 10 requirements. Shop is authoritative. build-platform-release.mjs packages complete SQL, function files, explicit JWT settings, requirements and checksums into the immutable Platform artifact; never edit its SQL separately or copy Shop migrations into Platform migrations.
 
@@ -35,6 +52,6 @@ Expected: exact approved v8, 40 migrations / 7 functions / 10 requirements; inco
 
 Hosted Platform ukbhyerxshteyetwomqy still freshly approves v7. Read-only inventory/dry run identifies only 20261030141736_promote_support_v8.sql as pending. No SQL was applied. Before any v8 provisioning or upgrade assessment, the owner must separately coordinate that approval migration with redeploying platform-backend-inventory (verify_jwt=true), platform-upgrade and platform-provision (both verify_jwt=false). Their handlers retain canonical authority checks.
 
-Next gated stages: verify live exact catalog and bundle selection; recheck the intended Pages projects retrasellshop (Managed yqiefgcdvnfmdhuhitdq), retrabyo (BYO ampwuqwokkbhkizcetsd, different account) and retrasellsaas (Platform ukbhyerxshteyetwomqy), production branch development (owner-confirmed 2026-10-31), npm run build / dist and public environment targets; owner-coordinated frontend triggers; then separately approved controlled Shop upgrades and hosted acceptance. Third Shop Pages project orbitoshopv2-v1 is excluded. No build trigger, hosted activation, deployment, upgrade, reset, financial transaction or merge is performed by this source publication.
+Historical next-stage checklist from 31 October 2026 (not current deployment authorization): verify the then-intended Pages projects retrasellshop (Managed yqiefgcdvnfmdhuhitdq), retrabyo (BYO ampwuqwokkbhkizcetsd, different account) and retrasellsaas (Platform ukbhyerxshteyetwomqy), the then-used development branch, npm run build / dist and public environment targets; owner-coordinated frontend triggers; then separately approved controlled Shop upgrades and hosted acceptance. Current production branch policy is main. No build trigger, hosted activation, deployment, upgrade, reset, financial transaction or merge is authorized by this historical record. A third Pages project belonging to the predecessor Shop application was excluded at that historical checkpoint. No build trigger, hosted activation, deployment, upgrade, reset, financial transaction or merge was performed by that historical source publication.
 
 Detailed architecture-before-implementation, immutable file hashes, SQL rollback evidence, ordinary parity, provider mappings/rollback IDs and publication SHAs are in the external pos overhaul/support-v8-approval-correction-2026-10-30 evidence. The previous SUPPORT-V8-PROMOTION-BLOCKED-2026-10-30.md remains unchanged.

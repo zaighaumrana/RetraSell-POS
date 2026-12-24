@@ -19,10 +19,9 @@ authorization; preserve these safeguards unless an explicit later decision chang
 
 ### Durable branch and integration rules
 
-- `main` is off limits for routine development: never branch from it, target it
-  with a feature PR, or merge development work into it.
-- All new feature branches originate from `development`; all feature PRs target
-  `development`, and approved feature work ultimately integrates there.
+- `main` is the sole production branch for RetraSell POS. Do not commit directly to it.
+- All POS feature branches originate from `main`; all POS pull requests target `main`.
+- Keep production changes in a topic branch and review them through a PR to `main`.
 - No merge without explicit owner authorization. Commit, push, deployment and
   branch deletion also require their applicable explicit authorization.
 - There is no permanent authoritative feature branch. Inspect the current task's
@@ -41,8 +40,8 @@ the classification, corrections, remaining limits and merge order in the PR hand
 
 ## 2. Two-repository boundary
 
-- Platform: `zaighaumrana/orbito`, sibling checkout `../orbito`.
-- Shop: `zaighaumrana/Orbitoshopv2-v1`, sibling checkout `../Orbitoshopv2-v1`.
+- Platform: `zaighaumrana/RetraSell`, sibling checkout `../RetraSell`.
+- Shop: `zaighaumrana/RetraSell-POS`, this repository.
 - Platform is the control plane: clients, provisioning, lifecycle, billing and history.
 - Shop is the operational source of truth: retail, repairs, inventory and local Auth.
 - Inspect both sides for a bridge, provisioning, identity or entitlement contract change.
@@ -93,7 +92,7 @@ the classification, corrections, remaining limits and merge order in the PR hand
 - Platform must not collect customer service-role keys, DB passwords or customer PATs.
 - Preserve authenticated UUID/operator identity as Platform master authorization.
 - `admin_username` is an alias; `VITE_PLATFORM_AUTH_EMAIL` grants no role.
-- Historical `platformadmin@retailos.internal` is not a required replacement Auth account.
+- Historical bootstrap email placeholders are not valid RetraSell operator identities.
 - Do not weaken Platform or Shop CAPTCHA to fix an integration issue.
 - Fail closed when authorization, identity, pairing or required audit cannot be verified.
 - Use existing trusted server boundaries; browser role/identity inputs are not authority.
@@ -103,10 +102,17 @@ the classification, corrections, remaining limits and merge order in the PR hand
 - Preserve single-use consumption, lifecycle rechecks and client/project/binding/source checks.
 - Keep grant plaintext transient; remove the URL fragment before Shop initialization.
 - Do not store grants in logs, analytics, query strings, browser storage or application tables.
-- Canonical Shop role remains `Orbito Support`; do not rename it for branding.
+- The support role is a shared Platform/POS backend contract. Rename it only through one coordinated release that updates role data, policies, function checks, UI, tests, and migrations in both repositories.
+- Apply RetraSell naming to all newly introduced package identifiers, client bindings, onboarding wire keys, roles, protocols, Support handoff contracts, storage keys, secrets, scheduler names, repository paths, and operator instructions.
+- Preserve already-approved, fingerprinted release contracts and their identifiers exactly as shipped, even where they contain predecessor product names. This includes support-v11 runtime protocol and role identifiers; their presence is a documented compatibility exception, not current product branding.
+- Rename or retire an inherited identifier only through a coordinated successor release. Trace every Platform and POS reader/writer, migration, policy, function, UI, test, release manifest/catalog, approval record, fingerprint, CI pin, and setup instruction; update both repositories together and retain the prior immutable artifact and historical evidence.
+- Do not manually rewrite an approved artifact or change a fingerprint to make naming appear consistent. Regenerate and independently verify a successor package, then promote it through the shared backend release runbook.
+- Platform Vault secret names and scheduler job identifiers must use RetraSell naming. Coordinate their definitions, readers, writers, tests, and setup instructions across both repositories.
+- Browser-storage keys and migration fallbacks should use RetraSell naming. Remove inherited keys when no RetraSell user data or migration requirement depends on them.
+- Review migration filenames, identity sentinels, release IDs, and fingerprints against the RetraSell development database and release chain. Historical artifacts remain historical evidence; approved fingerprinted predecessor contracts are preserved under the coordinated-successor rule above.
 - Active/Suspended managed targets support handoff; BYO support handoff is not enabled.
 - Archived/destroyed/decommissioned targets deny handoff.
-- Legacy support-auth configuration is compatibility-only, not the current login architecture.
+- Use the current verified handoff/session authorization flow; do not add a second support-authentication path.
 - Keep bridge source and call credentials separate; do not change scheduler cadence.
 
 ## 6. Lifecycle and retention
@@ -345,10 +351,10 @@ This rule applies to all future migrations, Edge Functions, security improvement
 
 Registering a new backend release candidate, and promoting an already-registered one, each touch a specific, fixed set of files across **both** repositories. Discovering this set by trial and error — running the validator, fixing one failure, running it again, finding another — is exactly the failure mode this rule exists to prevent. It previously cost several rounds of a release appearing complete while GitHub Actions and the live Platform remained out of sync with each other.
 
-**Before registering or promoting any backend release, read `docs/BACKEND_RELEASE_RUNBOOK.md` in full and follow it as a literal checklist, in order.** That document is kept identical in both `Orbitoshopv2-v1` and `orbito`, specifically so an agent working in only one repo still has the complete picture.
+**Before registering or promoting any backend release, read `docs/BACKEND_RELEASE_RUNBOOK.md` in full and follow it as a literal checklist, in order.** That document is kept identical in both `RetraSell-POS` and `RetraSell`, specifically so an agent working in only one repo still has the complete picture.
 
 The rule in one sentence, which the runbook exists to operationalize: **there are two independent places that record which release is approved (a live database table in Platform, and a git-committed JSON file in Platform), there is a separate reference file in Shop that must point at the same release, there is a CI workflow in Shop that pins Platform to one fixed commit that must itself be advanced on every promotion, and a deployed Edge Function reflects whatever was saved to disk at deploy time — not git, and not your memory of an edit.** Updating any one of these without the others produces a state that looks correct from inside one repository and is provably wrong from the other.
 
-**A `PASS` from `node scripts/release-parity.mjs` run against Platform's current `development` branch does not mean GitHub Actions will pass.** The Shop workflow pins Platform to a named commit, not to `development`. Before reporting a promotion as complete, reproduce the exact CI invocation — fresh clones of both repositories, checked out at the exact commits GitHub Actions will actually use, including the exact pinned `ref:` value in `.github/workflows/backend-parity.yml` — per the runbook's Part C. Confirming "the default check passes" against anything less than that exact reproduction is not sufficient evidence to tell the owner a release is live and CI-green.
+**A `PASS` from `node scripts/release-parity.mjs` run against Platform's current `main` branch does not mean GitHub Actions will pass.** The POS workflow pins Platform to an immutable commit, not a moving branch. Before reporting a promotion as complete, reproduce the exact CI invocation — fresh clones of both repositories, checked out at the exact commits GitHub Actions will actually use, including the exact pinned `ref:` value in `.github/workflows/backend-parity.yml` — per the runbook's Part C. Confirming "the default check passes" against anything less than that exact reproduction is not sufficient evidence to tell the owner a release is live and CI-green.
 
 This rule applies to every future backend migration, requirement, capability, PIN purpose, or Edge Function change that results in a new or updated release package — registration and promotion alike.

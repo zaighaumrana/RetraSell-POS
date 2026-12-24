@@ -1,5 +1,5 @@
 {
-  "name": "orbitoshopv2",
+  "name": "retrasell-pos",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -13,7 +13,7 @@
     "release:check": "node scripts/check-release-parity.mjs"
   },
   "devDependencies": {
-    "vite": "8.2.4"
+    "vite": "^8.4.5"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.108.2"

@@ -1,5 +1,5 @@
-// Customer numbers are scoped to a Platform database, not permanent identities.
-// The old protected installation is identified by its exact project, not id=1.
-export const PROTECTED_SHOP_PROJECTS=new Set(['kxmovywgshyltwusghhj']);
+// Shop project refs are operator-supplied and validated by format here.
+// Pairing metadata, public configuration and Supabase CLI visibility checks
+// establish the selected target. Do not permanently blacklist retired projects.
 export function validClientId(value){return /^[1-9][0-9]*$/.test(String(value))&&Number.isSafeInteger(Number(value))&&Number(value)<=2147483647}
-export function validShopProject(ref){return /^[a-z]{20}$/.test(ref||'')&&!PROTECTED_SHOP_PROJECTS.has(ref)}
+export function validShopProject(ref){return /^[a-z]{20}$/.test(ref||'')}

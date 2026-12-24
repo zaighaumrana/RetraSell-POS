@@ -1,4 +1,16 @@
-# Controlled backend upgrades — support-v8
+# Controlled backend upgrades — historical support-v8 procedure
+
+> **Current release notice — 22 December 2026:** support-v11 is the approved fresh
+> release (43 migrations, seven functions, 13 requirements; SHA-256
+> `caa5a5d5af74fd97fee263330582fe5eefc5a5a35f4b66252cf736eb018b1e5c`). Support-v10
+> is no longer approved for new installations. This document's fixed support-v8
+> fingerprints, v6/v7 source assumptions, migration deltas and example commands
+> are preserved as historical evidence, not as a current v11 upgrade recipe. For an
+> actual existing Shop, start from Platform → Controlled Backend Upgrade → Customer
+> CLI and use the exact target-specific assessment and commands generated for that
+> Shop. Never substitute the v11 fresh-install count for an existing Shop's
+> source-to-target delta. Customer BYO preflight must run from RetraSell-POS
+> `main` or its explicitly approved immutable source commit.
 
 28 October 2026: the primary operator experience is now Platform → existing BYO
 client → Controlled Backend Upgrade → Customer CLI instructions. Its ten inline
@@ -32,7 +44,7 @@ outside both repositories first; restrict its Windows ACL to the customer admin
 and required system administrators. Check the ACL; file mode 0600 is insufficient.
 
 ```powershell
-Set-Location 'C:\Users\CUSTOMER\Source\Orbitoshopv2-v1'
+Set-Location 'C:\Users\CUSTOMER\Source\RetraSell-POS'
 $ShopRef = 'REPLACE_WITH_EXACT_20_LETTER_SHOP_REF'
 $ClientId = 123 # Replace with the actual Platform client ID
 $PlatformRef = 'ukbhyerxshteyetwomqy'
@@ -78,8 +90,8 @@ Capability checks fail closed for incompatible CLI versions; update with Scoop.
 No package runner or hardcoded executable path is required.
 
 INTERNAL OPERATORS ONLY: npm run release:check imports the authoritative checker
-from a matching sibling orbito checkout or RETRASELL_PLATFORM_SOURCE override. Use
-reviewed compatible development checkouts (or the explicitly reviewed immutable
+from a matching sibling RetraSell checkout or RETRASELL_PLATFORM_SOURCE override. Use
+reviewed compatible main-based checkouts (or the explicitly reviewed immutable
 Shop/Platform commits recorded in the paired CI workflows). Inspect both
 remotes, branches, revisions and overrides first. The old verified-customer-support
 Platform branch selects v6/38 migrations against M2 Shop's 39 and must be blocked.
@@ -281,4 +293,4 @@ No branch deletion is authorized. Existing support-v8 fingerprint and all histor
 packages/records remain unchanged. See the milestone final cleanup report and
 Platform docs/PR6_RELEASE_REPORTING_FIX.md for the complete transition handoff.
 
-30 October 2026 candidate notice: support-v8 POS Catalog work is unpromoted. Use the approved source for this operational procedure; see [candidate gates and recovery](POS_CANDIDATE_UPGRADE_GUIDE.md). Do not install from the POS feature source or bypass its intentionally failing approved-release preflight.
+Historical 30 October 2026 candidate notice (superseded): support-v8 POS Catalog work was unpromoted at that checkpoint. Support-v11 is now the approved fresh release. Do not follow the old candidate instructions or bypass the RetraSell-POS customer release preflight.

@@ -14,14 +14,18 @@ acknowledgments are not installation receipts. The customer-side journal remains
 authoritative for local operations; Platform cannot read it. This document replaces
 the older branch/manual deployment sequence in `BYO_SETUP.md`.
 
-The current source-approved fresh release is support-v8 (40 migrations, seven
-functions), fingerprint af64c402ff72fb4ef4d72b892786c53a000d45ecb4045c4f9a7e89db51cf5dd4.
-Hosted activation and customer installation are separate owner operations. The new
-Platform control-plane approval migration 20261030141736 and the three selector-
-consuming Platform bundles must be activated before v8 operations; see
-[the source approval handoff](POS_CANDIDATE_UPGRADE_GUIDE.md). Support-v6
-remains a supported historical source. Never repin an unresolved operation or use
-a database reset as recovery.
+The current approved fresh release is **support-v11** (43 migrations, seven
+functions and 13 requirements), fingerprint
+`caa5a5d5af74fd97fee263330582fe5eefc5a5a35f4b66252cf736eb018b1e5c`.
+The Platform active selector and approval catalog select v11; the Shop BYO manifest
+and release catalog select the same immutable release. For Managed provisioning,
+Platform installs its committed v11 package. For customer-operated BYO, the
+preflight rebuilds the release from this RetraSell-POS checkout's own
+`supabase/migrations` and `supabase/functions`, then verifies the manifest,
+catalog, source commit and fingerprints. Customer BYO does not require private
+Platform source. Support-v10 and earlier remain historical/supported only according
+to their catalog policy; v10 is not approved for new installations. Never repin an
+unresolved operation or use a database reset as recovery.
 
 ## Prepare customer-side files and tooling
 
@@ -63,9 +67,12 @@ recovery and optional Support enrollment; do not delete pairing early.
 Download the exact client's pairing file. It contains generated project/client
 metadata and bridge credentials. Match it to the independent intended target in
 Platform; never edit or regenerate it to bypass a mismatch. Positive Client IDs,
-including a legitimate new Client 1 after Platform reset, are supported. The old
-protected project `kxmovywgshyltwusghhj` remains blocked by exact project identity.
-Platform and Shop must be different Supabase projects.
+including a legitimate new Client 1 after Platform reset, are supported. Shop project
+refs are supplied for each environment and validated against the pairing metadata,
+public configuration and authenticated Supabase CLI account. The historical
+`kxmovywgshyltwusghhj` project was deleted and is no longer a permanent installer
+exclusion; this does not bypass target, pairing or authorization checks. Platform
+and Shop must be different Supabase projects.
 
 In Notepad, create `runtime.env` in that private folder. Use Save as type **All
 files** so it is not saved as `runtime.env.txt`. Paste the one-line template and
@@ -98,7 +105,7 @@ checks do not prove the widget key pair or successful browser CAPTCHA.
 Replace the example Client ID/ref with the independently reviewed Platform target:
 
 ```powershell
-node scripts/setup-byo.mjs --journal "PRIVATE_FOLDER\journal.json" --client-id 1 --project-ref NEW_SHOP_REF --pairing-file "PRIVATE_FOLDER\orbito-shop-pairing.env" --runtime-file "PRIVATE_FOLDER\runtime.env" --public-config "PRIVATE_FOLDER\public-shop.json" --mode fresh
+node scripts/setup-byo.mjs --journal "PRIVATE_FOLDER\journal.json" --client-id 1 --project-ref NEW_SHOP_REF --pairing-file "PRIVATE_FOLDER\retrasell-shop-pairing.env" --runtime-file "PRIVATE_FOLDER\runtime.env" --public-config "PRIVATE_FOLDER\public-shop.json" --mode fresh
 ```
 
 Explicitly review **fresh** versus **existing**. Fresh requires an empty eligible
@@ -216,4 +223,4 @@ part of the customer stages. Technical upgrade reference:
 [CONTROLLED_BACKEND_UPGRADES.md](CONTROLLED_BACKEND_UPGRADES.md).
 
 
-30 October 2026 candidate notice: support-v8 POS Catalog work is unpromoted. Use the approved source for this operational procedure; see [candidate gates and recovery](POS_CANDIDATE_UPGRADE_GUIDE.md). Do not install from the POS feature source or bypass its intentionally failing approved-release preflight.
+Historical 30 October 2026 candidate notice (superseded): support-v8 POS Catalog work was unpromoted at that checkpoint. The current approved fresh release is support-v11 as stated above. Do not follow the old candidate instructions or bypass the RetraSell-POS customer release preflight.

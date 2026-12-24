@@ -1,7 +1,7 @@
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {pairedReleasePreflight} from './release-preflight.mjs';
-const platform=resolve(process.env.RETRASELL_PLATFORM_SOURCE||resolve(import.meta.dirname,'../../orbito'));
+const platform=resolve(process.env.RETRASELL_PLATFORM_SOURCE||resolve(import.meta.dirname,'../../RetraSell'));
 try{if(!process.argv.slice(2).length)pairedReleasePreflight(resolve(import.meta.dirname,'..'),platform);}
 catch(error){console.error(error.message);process.exit(1);}
 const {validateWorkspace}=await import(pathToFileURL(resolve(platform,'scripts/release-parity.mjs')).href);

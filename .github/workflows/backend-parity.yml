@@ -1,11 +1,11 @@
 name: Backend release parity
 on:
   pull_request:
-    branches: [development]
-    paths: ['supabase/**', 'scripts/**', '.github/workflows/backend-parity.yml', 'package.json', 'AGENTS.md']
+    branches: [main]
+    paths: ['supabase/**', 'scripts/**', 'src/**', 'tests/**', 'public/**', 'index.html', 'vite.config.*', 'package.json', 'package-lock.json', '.github/workflows/backend-parity.yml', 'AGENTS.md']
   push:
-    branches: [development]
-    paths: ['supabase/**', 'scripts/**', '.github/workflows/backend-parity.yml', 'package.json', 'AGENTS.md']
+    branches: [main]
+    paths: ['supabase/**', 'scripts/**', 'src/**', 'tests/**', 'public/**', 'index.html', 'vite.config.*', 'package.json', 'package-lock.json', '.github/workflows/backend-parity.yml', 'AGENTS.md']
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,22 +15,60 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: Orbitoshopv2-v1
+          path: RetraSell-POS
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          repository: zaighaumrana/orbito
+          repository: zaighaumrana/RetraSell
           # Immutable compatible Platform snapshot: valid before/during/after
           # merges and feature-branch retirement; private access is CI-only.
-          ref: 7e8a58f9dca3abcc5affe52c03612ec345915199
-          path: orbito
+          ref: 64bd68c97b510d786c9898f084f5e762154e653f
+          path: RetraSell
           fetch-depth: 0
           persist-credentials: false
           token: ${{ secrets.RETRASELL_RELEASE_READ_TOKEN || github.token }}
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Verify approved support-v10 and supported historical releases
-        working-directory: orbito
+      - name: Install RetraSell POS dependencies
+        working-directory: RetraSell-POS
+        run: npm ci
+      - name: Report dependency audit findings
+        working-directory: RetraSell-POS
+        run: |
+          npm audit --json > "$RUNNER_TEMP/retrasell-pos-npm-audit.json" || true
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const report = JSON.parse(readFileSync(process.env.RUNNER_TEMP + '/retrasell-pos-npm-audit.json', 'utf8'));
+          console.log('POS dependency audit totals:', JSON.stringify(report.metadata?.vulnerabilities || {}));
+          for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
+            console.log(JSON.stringify({ package: name, severity: item.severity, range: item.range, fixAvailable: item.fixAvailable, advisories: (item.via || []).map(v => typeof v === 'string' ? v : { title: v.title, url: v.url, range: v.range }) }));
+          }
+          NODE
+      - name: Create synthetic public POS build configuration
+        working-directory: RetraSell-POS
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          const ref = 'abcdefghijklmnopqrst';
+          const claims = Buffer.from(JSON.stringify({ role: 'anon', ref, exp: Math.floor(Date.now() / 1000) + 3600 })).toString('base64url');
+          appendFileSync(process.env.GITHUB_ENV, [
+            'VITE_SUPABASE_URL=https://' + ref + '.supabase.co',
+            'VITE_SUPABASE_ANON=fixture.' + claims + '.fixture',
+            'VITE_TURNSTILE_SITE_KEY=synthetic-ci-site-key-12345',
+            ''
+          ].join('\n'));
+          NODE
+      - name: Build RetraSell POS with synthetic public configuration
+        working-directory: RetraSell-POS
+        run: npm run build
+      - name: Verify customer BYO and paired support-v11 preflight
+        working-directory: RetraSell-POS
+        run: node --test tests/byo-upgrade-preflight.test.mjs
+      - name: Run complete POS BYO and Support regression suites
+        working-directory: RetraSell-POS
+        run: node --test tests/byo-guided.test.mjs tests/customer-support.test.mjs
+      - name: Verify approved support-v11 and supported historical releases
+        working-directory: RetraSell
         run: node scripts/release-parity.mjs
