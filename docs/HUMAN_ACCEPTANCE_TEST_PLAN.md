@@ -131,13 +131,16 @@ The former deleted project's reference may appear in regression fixtures, but it
 The owner completed a real login to the managed Shop and its first POS sale. The owner also observed the corresponding sale event logged in the Platform for billing. This is recorded as human acceptance evidence, not as a blanket pass of the full hosted test plan. The Shop and Platform request logs available during review showed successful HTTP responses for the relevant login/bridge/provisioning endpoints; those transport responses are supporting evidence and do not establish billing-ledger reconciliation. No sale amount, customer details, credentials or secret values are recorded here.
 
 
+**Billing acceptance clarification — 2026-12-24:** The owner confirms that the first-sale event was not merely received/logged: the Platform frontend also displayed it as a billable event. Accordingly, `S-BILL-EVENT` is PASS for the observed transaction path. This does not certify downstream ledger reconciliation, invoice arithmetic, client attribution at database level or duplicate suppression on retry; those remain independently testable.
+
+
 For every failure record: test ID, date/time (Asia/Karachi), environment label, exact project ref in the private untracked acceptance record, deployed commit SHA, user role, exact steps, expected result, actual result, sanitized screenshot/log/network evidence, severity, defect/PR reference, fix commit and retest result. Never commit hosted identifiers, secrets or personal customer data.
 
 | Test ID | Area | Status | Evidence / defect |
 |---|---|---|---|
 | S-MANAGED-LOGIN | Managed Shop owner login | PASS (owner-reported) | 2026-12-24: owner successfully logged into managed Shop project `lxrwjblmrxrbxkssdgyg`. Hosted project ref is retained here because it is already part of this project’s private acceptance context; do not add credentials or secrets. |
 | S-FIRST-SALE | First managed Shop POS sale | PASS (owner-reported) | 2026-12-24: owner completed the Shop's first sale. This is a human-observed successful sale workflow, not a full POS module/persistence/idempotency walkthrough. |
-| S-BILL-EVENT | Shop sale event delivery to Platform billing | PARTIAL (owner-reported) | 2026-12-24: owner reports the first-sale event was logged in the Platform for billing. Platform and Shop endpoint logs also show successful HTTP 200 responses for relevant function calls around 00:54–00:56 UTC. Billing-ledger application/reconciliation, correct-client attribution and retry deduplication have not been verified. |
+| S-BILL-EVENT | Shop sale event delivery and billable-event presentation in Platform | PASS (owner-reported, frontend-observed) | 2026-12-24: owner completed the first sale, observed its event logged in Platform, and confirmed the Platform frontend marked it as a billable event. Both event recording and billable-event presentation passed for this transaction. Authoritative ledger reconciliation, exact usage/invoice totals, database-level client attribution and retry deduplication remain separate unverified checks. |
 | S-ENV | Environment isolation and preview identity | NOT STARTED | |
 | S-BUILD | Build, branding, config and real Auth/CAPTCHA | NOT STARTED | |
 | S-REL | support-v11 manifest/fingerprint and fresh BYO install | NOT STARTED | |
